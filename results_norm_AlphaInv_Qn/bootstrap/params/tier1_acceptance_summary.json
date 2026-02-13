@@ -1,0 +1,11 @@
+{
+  "NBOOT_requested": 1500,
+  "NBOOT_effective": 1477,
+  "accept_rate": 0.9846666666666667,
+  "reject_reasons": {
+    "invalid": 19,
+    "high_edm": 4,
+    "bad_chi2": 0,
+    "at_bound": 0
+  }
+}

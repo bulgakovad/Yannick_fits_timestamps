@@ -1,0 +1,220 @@
+\documentclass[xcolor=dvipsnames]{beamer}
+
+\usepackage[english,ngerman]{babel}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{amssymb}
+%Fr den Header notwendig!
+\usepackage[percent]{overpic}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{wasysym}
+\usepackage{mathtools}
+\usepackage{stackrel}
+\usepackage{pifont}
+%\usepackage{mathfonts}
+
+\usepackage{booktabs}  % Nice tables
+\usepackage{multirow}  % Tables
+
+\usepackage{tabularx}
+\usepackage[11pt]{moresize}
+
+\usepackage{upgreek}
+\usepackage{bm}
+\usepackage{bbold}
+\usepackage{arydshln}
+
+\usepackage{units}
+\usepackage[makeroom]{cancel}
+\usepackage{pdfpages}
+\usepackage{xcolor,colortbl}
+
+\setbeamertemplate{enumerate item}[default]
+\setbeamertemplate{itemize item}[circle]
+
+\setbeamersize{text margin left=10pt}
+\setbeamersize{text margin right=10pt}
+\setbeamertemplate{navigation symbols}{}
+
+% \newcommand<>{\hover}[1]{\uncover#2{%
+% 	\begin{tikzpicture}[remember picture,overlay]%
+% 	\draw[fill,opacity=0.4] (current page.south west)
+% 	rectangle (current page.north east);
+% 	\node at (current page.center) {#1};
+% 	\end{tikzpicture}}
+% 	}
+
+\setbeamertemplate{frametitle}{ \centering{\insertframetitle} \\% \vspace*{-18pt}
+%\hfill\rule{0.95\paperwidth}{2pt}\hfill
+\hspace*{-10pt}\rule{\paperwidth}{2pt}
+%  \vspace*{-10pt}  \hspace*{-10pt}\rule[10pt]{\paperwidth}{1pt}
+   }
+
+% \setbeamertemplate{footline}{\color{Blue}
+% \rule[1pt]{\paperwidth}{1pt}
+% % \hfill\rule{0.95\paperwidth}{1pt}\hfill
+% \hspace*{10pt} \insertshortauthor \hfill \insertshorttitle \hfill \insertframenumber /\inserttotalframenumber \hspace*{10pt}
+% \vspace*{1pt}
+%    }
+
+%\setbeamertemplate{footline}{\color{Blue}
+%\rule[1pt]{\paperwidth}{1pt}
+% \hfill\rule{0.95\paperwidth}{1pt}\hfill
+%\hspace*{10pt} \insertshortauthor \hfill %\insertshorttitle \hfill \insertframenumber /17 \hspace*{10pt}
+%\vspace*{1pt}}
+
+\xdefinecolor{verylightgray}{rgb}{0.9,0.9,0.9}
+\definecolor{beamerblue}{RGB}{51,51,178}
+\setbeamercolor*{box1}{fg=black,bg=beamerblue}
+	      
+\definecolor{Blue}{RGB}{51,51,178}
+\definecolor{Red}{rgb}{1.0,0.0,0.0}
+\definecolor{ForestGreen}{rgb}{0.13, 0.55, 0.13}
+\definecolor{Gray}{rgb}{0.5, 0.5, 0.5}
+\definecolor{Cyan}{rgb}{0.0, 0.72, 0.99}
+
+\usecolortheme{rose}
+% \usecolortheme{dolphin}
+\usenavigationsymbolstemplate{}
+% \useinnertheme[outline]{chamfered}
+\useinnertheme{rounded}
+
+\title[Electroproduction project - prefactors and conventions]{}
+
+\author[Y. Wunderlich]{Yannick Wunderlich}
+\institute[Uni Bonn]{HISKP, University of Bonn}
+\date{March 23, 2023}
+\titlegraphic{\includegraphics[width=0.2\textwidth]{images/hiskp.pdf}
+	      \hspace{50pt}
+	      \includegraphics[width=0.35\textwidth]{images/UniversitaetBonn.png}
+	      }
+
+
+\begin{document}
+
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Pcal}{\mathcal{P}}
+
+%\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\OcalTilde}{\tilde{\mathcal{O}}}
+\newcommand{\Ccal}{\mathcal{C}}
+
+\newcommand{\xmark}{\ding{55}}
+
+
+\begin{frame}[t]
+\frametitle{Results with normalization $\&$ weight $\propto 1/Q^{4}$  - I}
+\vspace*{-7.85pt}
+\begin{small}
+Fitting $Q^{2}$-bins individually: \\ \vspace*{-4pt}
+\begin{center}
+% \textcolor{blue}{\underline{Reaction $\gamma^{\ast} p \longrightarrow p \pi^{0}$, $W = 1.23 \text{ GeV}$}} \\ %\vspace*{-15pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_YW_II/q2_slices/Wdist_Q2_2.774.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_YW_II/q2_slices/Wdist_Q2_3.244.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_YW_II/q2_slices/Wdist_Q2_3.793.png}
+  \end{overpic} \hspace*{2pt}  \\ \vspace*{-11.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_YW_II/q2_slices/Wdist_Q2_4.435.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_YW_II/q2_slices/Wdist_Q2_5.187.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_YW_II/q2_slices/Wdist_Q2_6.065.png}
+  \end{overpic} \hspace*{2pt}  \\ \vspace*{-11.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_YW_II/q2_slices/Wdist_Q2_7.093.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_YW_II/q2_slices/Wdist_Q2_8.294.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_YW_II/q2_slices/Wdist_Q2_9.699.png}
+  \end{overpic} \hspace*{2pt}  
+\end{center}
+\end{small}
+\end{frame}
+
+
+\begin{frame}[t]
+\frametitle{Results with normalization $\&$ weight $\propto 1/Q^{4}$   - II}
+\vspace*{-7.5pt}
+\begin{small}
+ \underline{Model:} \\ \vspace*{2pt} \begin{scriptsize}$\sigma^{\text{tot.}}_{\text{AO}} (Q^{2}, W) = f(Q^{2}) \left[ \frac{F_{2} (\omega' [Q^{2}, W], c_{1}, c_{2}, c_{3})}{F_{2} (\omega' [Q_{0}^{2}, W], c_{1}, c_{2}, c_{3})} \hspace*{1pt} \sigma^{1 \pi}_{\text{AO}} (Q_{0}^{2}, W) + \frac{F_{2} (\omega' [Q^{2}, W], c'_{1}, c'_{2}, c'_{3})}{F_{2} (\omega' [Q_{0}^{2}, W], c'_{1}, c'_{2}, c'_{3})} \hspace*{1pt} \sigma^{2 \pi}_{\text{AO}} (Q_{0}^{2}, W) \right] , $\end{scriptsize} \\ \vspace*{3.5pt}
+ using $f(Q^{2}) =  [Q_{0}^{2}]^{2}/ [Q^{2}]^{2} $, \\\vspace*{10pt}
+ \underline{Fit-parameters:} \\ \vspace*{-1.5pt}
+\begin{center}
+\begin{overpic}[width=0.295\textwidth]%
+      {results_norm_YW_II/parameters/q2_sliced/c1_vs_Q2.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.295\textwidth]%
+      {results_norm_YW_II/parameters/q2_sliced/c2_vs_Q2.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.295\textwidth]%
+      {results_norm_YW_II/parameters/q2_sliced/c3_vs_Q2.png}
+  \end{overpic} \hspace*{2pt}  \\ \vspace*{1.5pt}
+\begin{overpic}[width=0.295\textwidth]%
+      {results_norm_YW_II/parameters/q2_sliced/cp1_vs_Q2.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.295\textwidth]%
+      {results_norm_YW_II/parameters/q2_sliced/cp2_vs_Q2.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.295\textwidth]%
+      {results_norm_YW_II/parameters/q2_sliced/cp3_vs_Q2.png}
+  \end{overpic} \hspace*{2pt}
+\end{center}
+\end{small}
+\end{frame}
+
+
+\begin{frame}[t]
+\frametitle{Results with normalization $\&$ weight $\propto 1/Q^{4}$  - III}
+\vspace*{-7.85pt}
+\begin{small}
+\underline{Global fit} of the whole $(Q^{2},W)$-distribution: \\ \vspace*{-4pt}
+\begin{center}
+% \textcolor{blue}{\underline{Reaction $\gamma^{\ast} p \longrightarrow p \pi^{0}$, $W = 1.23 \text{ GeV}$}} \\ %\vspace*{-15pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_YW_II/global/q2_slices/Wdist_Q2_2.774_GLOBAL.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_YW_II/global/q2_slices/Wdist_Q2_3.244_GLOBAL.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_YW_II/global/q2_slices/Wdist_Q2_3.793_GLOBAL.png}
+  \end{overpic} \hspace*{2pt}  \\ \vspace*{-11.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_YW_II/global/q2_slices/Wdist_Q2_4.435_GLOBAL.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_YW_II/global/q2_slices/Wdist_Q2_5.187_GLOBAL.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_YW_II/global/q2_slices/Wdist_Q2_6.065_GLOBAL.png}
+  \end{overpic} \hspace*{2pt}  \\ \vspace*{-11.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_YW_II/global/q2_slices/Wdist_Q2_7.093_GLOBAL.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_YW_II/global/q2_slices/Wdist_Q2_8.294_GLOBAL.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_YW_II/global/q2_slices/Wdist_Q2_9.699_GLOBAL.png}
+  \end{overpic} \hspace*{2pt}  
+\end{center}
+\end{small}
+\end{frame}
+
+
+\end{document}

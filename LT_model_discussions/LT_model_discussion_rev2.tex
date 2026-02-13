@@ -1,0 +1,149 @@
+
+%\documentclass[aps,prc,twocolumn,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-1}
+%\documentclass[aps,prc,superscriptaddress,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-1}
+%\documentclass[prc,aps,twocolumn,showpacs,nofootinbib]{revtex4-1}
+\documentclass{article}
+\usepackage{graphicx}% Include figure files
+%\setlength{\oddsidemargin}{-0.25in}
+%\setlength{\evensidemargin}{-0.25in}
+%\setlength{\topmargin}{0.in}
+%\setlength{\textheight}{8.7in}
+
+%Einstellungen der Seitenrnder
+\usepackage[inner=2.445cm,outer=2.445cm,top=2.00cm,bottom=2.00cm,includeheadfoot]{geometry}
+
+\setcounter{secnumdepth}{3}
+\setlength{\parindent}{0pt}
+
+\makeatletter
+\def\p@subsection{}
+\def\p@subsubsection{}
+\makeatother
+
+
+%\usepackage{natbib}
+%\usepackage{biblatex}
+\usepackage{amsmath}
+\usepackage[usenames]{color}
+\usepackage{epsfig}
+\usepackage{epstopdf}
+\usepackage{amssymb,amsmath}
+\usepackage{amsmath}
+\usepackage{subfig}
+\usepackage{epstopdf}
+\usepackage{sidecap}
+\usepackage{cases}
+%\usepackage{lineno,hyperref}
+\usepackage{enumitem}
+\usepackage{bm}
+\usepackage{overpic}
+\usepackage{upgreek}
+%\usepackage{floatrow}
+\usepackage{morefloats}
+
+
+\def \blue{\color{blue} }
+\def \remove{\color{Goldenrod} \tiny}
+\def \red{\color{red}}
+\def \green{\color{green} \bf}
+\definecolor{grey}{rgb}{0.9,0.9,0.9}
+\definecolor{black}{rgb}{0,0,0}
+\def \grey{\color{grey} }
+\def \black{\color{black} \bf}
+%\hypersetup{pdfpagemode=UseOC}
+
+
+
+\newcommand{\be}{\begin{eqnarray}}
+\newcommand{\ee}{\end{eqnarray}}
+\newcommand{\bc}{\begin{center}}
+\newcommand{\ec}{\end{center}}
+\newcommand{\beq}{\begin{eqnarray}}
+\newcommand{\eea}{\end{eqnarray}}
+\newcommand{\Ocal}{\mathcal{O}}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+\allowdisplaybreaks
+
+%\nopagenumbers
+
+We write the model-parametrization recently suggested as follows (writing both the flux-factor '$\Gamma$' and the unit-conversion factors explicitly):
+\begin{equation}
+ \sigma^{\text{tot.}}_{\text{AO}} (Q^{2}, W, E_{e}) := \bm{c}_{\text{units}} \left[ \tilde{\sigma}^{\text{AO}}_{T} (Q^{2}, W) + \epsilon (Q^{2}, W, E_{e}) \ast \tilde{\sigma}^{\text{AO}}_{L} (Q^{2}, W) \right] \ast \hspace*{1pt} \Gamma_{\text{Hand}} (Q^{2}, W, E_{e}) \hspace*{1pt} \mathcal{J} (Q^{2}, W, E_{e}) , \label{eq:OverallModelDef}
+\end{equation}
+with the following proposed functional forms of $\tilde{\sigma}^{\text{AO}}_{T}$, $\tilde{\sigma}^{\text{AO}}_{L}$ and $\epsilon$:
+ \begin{align}
+ \tilde{\sigma}^{\text{AO}}_{T} (Q^{2}, W) &:= \bar{F}^{1 \pi}(Q^{2}, W; \alpha, \left\{ c_{i} \right\})  \hspace*{1pt} \sigma^{\text{AO}, 1\pi}_{T} (Q_{0}^{2}, W) + \bar{F}^{2 \pi}(Q^{2}, W; \beta, \left\{ c'_{i} \right\})  \hspace*{1pt} \sigma^{\text{AO}, 2\pi}_{T} (Q_{0}^{2}, W) , \label{eq:SigmaTAOModelDef} \\
+ \tilde{\sigma}^{\text{AO}}_{L} (Q^{2}, W) &:=   \bar{F}^{1 \pi}(Q^{2}, W; \alpha, \left\{ c_{i} \right\})  \hspace*{1pt} \sigma^{\text{AO}, 1\pi}_{L} (Q_{0}^{2}, W) + \bar{F}^{2 \pi}(Q^{2}, W; \beta, \left\{ c'_{i} \right\})  \hspace*{1pt} \sigma^{\text{AO}, 2\pi}_{L} (Q_{0}^{2}, W) , \label{eq:SigmaLAOModelDef} \\
+ \epsilon (Q^{2}, W, E_{e}) &= \left[ 1 + 2 \left( 1 + \frac{\nu (Q^{2}, W)^{2}}{Q^{2}}  \right) \tan^{2} \frac{\theta_{e} (Q^{2}, W, E_{e})}{2} \right]^{-1} . \label{eq:EPsilonFunctDef} 
+ \end{align} 
+ Note that, since we want to use penalty-term fitting with a constraint to $R_{LT}^{\text{AO,dat.}}$ at the anchor-point $Q_{0}^{2} = 2.774 \text{ GeV}^{2}$ (cf. discussion further below), we remove any 'normalization' to the AO-model at said anchor-point from our definitions of the fitting functions, i.e. instead of the usual normalized forms\footnote{Standard normalized form would be, for instance in the case of $1 \pi$-contribution: \\ $\bar{F}^{1 \pi}_{\text{norm.}}(Q^{2}, W; \alpha, \left\{ c_{i} \right\}) := \exp[\alpha (Q^{2} - Q_{0}^{2})] \frac{F_{2} (\omega' [Q^{2}, W], c_{1}, c_{2}, c_{3})}{F_{2} (\omega' [Q_{0}^{2}, W], c_{1}, c_{2}, c_{3})}$.}, we use:
+ \begin{align}
+  \bar{F}^{1 \pi}(Q^{2}, W; \alpha, \left\{ c_{i} \right\}) &:= \exp[\alpha Q^{2}] F_{2} (\omega' [Q^{2}, W], c_{1}, c_{2}, c_{3}) \text{, } \label{eq:F1PiBarDef} \\
+  \bar{F}^{2 \pi} (Q^{2}, W; \beta, \left\{ c'_{i} \right\}) &:= \exp[\beta Q^{2}] F_{2} (\omega' [Q^{2}, W], c'_{1}, c'_{2}, c'_{3}) . \label{eq:F2PiBarDef}
+ \end{align}
+ In terms of \underline{kinematical functions and conversion-factors}, we have $\bm{c}_{\text{units}} = 389.379 $ and
+ \begin{align}
+  \Gamma_{\text{Hand}} (Q^{2}, W, E_{e}) &=  \frac{\alpha}{2 \pi^{2}} \frac{E_{e} - \nu (Q^{2}, W)}{E_{e}} \frac{K (W)}{Q^{2} \left[1 - \epsilon (Q^{2}, W, E_{e}) \right]}  , \nonumber \\
+  K(W) &= \frac{W^{2} - m_{N}^{2}}{2 m_{N}} \text{, } \nu (Q^{2}, W) = \frac{W^{2} + Q^{2} - m_{N}^{2}}{2 m_{N}} , \nonumber \\
+  \mathcal{J} (Q^{2}, W, E_{e}) &= \frac{\pi W}{m_{N} E_{e} \left[ E_{e} - \nu (Q^{2}, W) \right]} , \nonumber \\
+  \theta_{e} (Q^{2}, W, E_{e}) &= \arccos \left[ 1 - \frac{Q^{2}}{2 E_{e} \left( E_{e} - \nu (Q^{2}, W) \right)}  \right]  . \nonumber 
+ \end{align}
+\underline{Fitting-procedure:} We propose fitting with a penalty-term, introducing a constraint to the ration $R_{LT}^{\text{AO,dat.}}$ at the anchor-point. I.e., instead of the usual $\chi^{2}_{\text{data}}$, we minimize:
+\begin{equation}
+ \chi^{2}_{\text{pen.}} \left( \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) := \chi^{2}_{\text{data}} \left( \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) + \Phi_{\text{pen.}} \left( \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) , \label{eq:Chi2PenDef}
+\end{equation}
+where we have, for a 'global fit' to data and a constraint only valid at $Q_{0}^{2}$, for $E_{e} = E^{\text{meas.}}_{e} = 10.6 \text{ GeV}$ fixed:
+%
+\begin{align}
+ \chi^{2}_{\text{data}} \left( \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) &= \sum_{\left\{Q^{2}_{i}, W_{j}\right\}}  \frac{\left[ \sigma^{\text{tot.}}_{\text{data}} (Q_{i}^{2}, W_{j}, E^{\text{meas.}}_{e} ) - \sigma^{\text{tot.}}_{\text{AO}} (Q_{i}^{2}, W_{j}, E^{\text{meas.}}_{e}; \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\})  \right]^{2}}{\Delta \sigma^{\text{tot.}}_{\text{data}} (Q_{i}^{2}, W_{j}, E^{\text{meas.}}_{e} ) ^{2}}  , \label{eq:Chi2DatDef} \\
+ \Phi_{\text{pen.}} \left( \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) &= \sum_{W_{j}} \frac{\left[ R_{LT}^{\text{AO,dat.}} \left( Q_{0}^{2}, W_{j}, E_{e}^{\text{meas.}} \right) - R_{LT}^{\text{AO,par.}} \left( Q_{0}^{2}, W_{j}, E_{e}^{\text{meas.}} ; \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\}\right)  \right]^{2}}{\left[ 0.3 \ast R_{LT}^{\text{AO,dat.}} \left( Q_{0}^{2}, W_{j}, E_{e}^{\text{meas.}} \right)  \right]^{2}} . \label{eq:PhiPenDef}
+\end{align}
+%
+The penalty-term enforces a constraint with '$30\%$ accuracy' to the AO-model 'data' for the quantity $R_{LT}$, i.e.
+\begin{equation}
+  R_{LT}^{\text{AO,dat.}} \left( Q_{0}^{2}, W, E_{e}^{\text{meas.}} \right) \equiv \frac{\sigma^{\text{AO}}_{L} (Q_{0}^{2}, W)}{\sigma^{\text{AO}}_{T} (Q_{0}^{2}, W)} = \frac{\sigma^{\text{AO},1\pi}_{L} (Q_{0}^{2}, W) + \sigma^{\text{AO},2\pi}_{L} (Q_{0}^{2}, W)}{\sigma^{\text{AO},1\pi}_{T} (Q_{0}^{2}, W) + \sigma^{\text{AO},2\pi}_{T} (Q_{0}^{2}, W)} . \label{eq:RLTDatDef}
+\end{equation}
+However, in our model, the quantity $R_{LT}$ is also \textit{parameterized} as (cf. equations~\eqref{eq:OverallModelDef} to~\eqref{eq:F2PiBarDef}):
+\begin{align}
+ &R_{LT}^{\text{AO,par.}} \left( Q_{0}^{2}, W, E_{e}^{\text{meas.} }; \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) = \frac{\tilde{\sigma}^{\text{AO}}_{L} (Q_{0}^{2}, W; \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} )}{\tilde{\sigma}^{\text{AO}}_{T} (Q_{0}^{2}, W; \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} )} \nonumber \\
+ &=  \frac{\bar{F}^{1 \pi}(Q^{2}, W; \alpha, \left\{ c_{i} \right\})  \hspace*{1pt} \sigma^{\text{AO}, 1\pi}_{L} (Q_{0}^{2}, W) + \bar{F}^{2 \pi}(Q^{2}, W; \beta, \left\{ c'_{i} \right\})  \hspace*{1pt} \sigma^{\text{AO}, 2\pi}_{L} (Q_{0}^{2}, W)}{\bar{F}^{1 \pi}(Q^{2}, W; \alpha, \left\{ c_{i} \right\})  \hspace*{1pt} \sigma^{\text{AO}, 1\pi}_{T} (Q_{0}^{2}, W) + \bar{F}^{2 \pi}(Q^{2}, W; \beta, \left\{ c'_{i} \right\})  \hspace*{1pt} \sigma^{\text{AO}, 2\pi}_{T} (Q_{0}^{2}, W)} \nonumber \\
+ &= R_{LT}^{\text{AO,dat.}} \left( Q_{0}^{2}, W \right) \frac{\sigma^{\text{AO},1\pi}_{T} (Q_{0}^{2}, W) + \sigma^{\text{AO},2\pi}_{T} (Q_{0}^{2}, W)}{\sigma^{\text{AO},1\pi}_{L} (Q_{0}^{2}, W) + \sigma^{\text{AO},2\pi}_{L} (Q_{0}^{2}, W)} \nonumber \\
+ & \hspace*{12.5pt} \times \frac{  \hspace*{1pt} \sigma^{\text{AO}, 1\pi}_{L} (Q_{0}^{2}, W) + \frac{\bar{F}^{2 \pi}(Q^{2}, W; \beta, \left\{ c'_{i} \right\})}{\bar{F}^{1 \pi}(Q^{2}, W; \alpha, \left\{ c_{i} \right\})}  \hspace*{1pt} \sigma^{\text{AO}, 2\pi}_{L} (Q_{0}^{2}, W)}{ \hspace*{1pt} \sigma^{\text{AO}, 1\pi}_{T} (Q_{0}^{2}, W) + \frac{\bar{F}^{2 \pi}(Q^{2}, W; \beta, \left\{ c'_{i} \right\})}{\bar{F}^{1 \pi}(Q^{2}, W; \alpha, \left\{ c_{i} \right\}) }  \hspace*{1pt} \sigma^{\text{AO}, 2\pi}_{T} (Q_{0}^{2}, W)} \nonumber \\
+ &= R_{LT}^{\text{AO,dat.}} \left( Q_{0}^{2}, W \right) \frac{\sigma^{\text{AO},1\pi}_{T} (Q_{0}^{2}, W) + \sigma^{\text{AO},2\pi}_{T} (Q_{0}^{2}, W)}{\sigma^{\text{AO},1\pi}_{L} (Q_{0}^{2}, W) + \sigma^{\text{AO},2\pi}_{L} (Q_{0}^{2}, W)} \nonumber \\
+ & \hspace*{12.5pt} \times \frac{  \sigma^{\text{AO}, 1\pi}_{L} (Q_{0}^{2}, W) + \sigma^{\text{AO},2\pi}_{L} (Q_{0}^{2}, W) - \sigma^{\text{AO},2\pi}_{L} (Q_{0}^{2}, W) + \frac{\bar{F}^{2 \pi}(Q^{2}, W; \beta, \left\{ c'_{i} \right\})}{\bar{F}^{1 \pi}(Q^{2}, W; \alpha, \left\{ c_{i} \right\})}  \hspace*{1pt} \sigma^{\text{AO}, 2\pi}_{L} (Q_{0}^{2}, W)}{  \sigma^{\text{AO}, 1\pi}_{T} (Q_{0}^{2}, W) + \sigma^{\text{AO},2\pi}_{T} (Q_{0}^{2}, W) - \sigma^{\text{AO},2\pi}_{T} (Q_{0}^{2}, W) + \frac{\bar{F}^{2 \pi}(Q^{2}, W; \beta, \left\{ c'_{i} \right\})}{\bar{F}^{1 \pi}(Q^{2}, W; \alpha, \left\{ c_{i} \right\}) }  \hspace*{1pt} \sigma^{\text{AO}, 2\pi}_{T} (Q_{0}^{2}, W)} \nonumber \\ 
+ &= R_{LT}^{\text{AO,dat.}} \left( Q_{0}^{2}, W \right)   \frac{  1 + \left\{ \frac{\bar{F}^{2 \pi}(Q^{2}, W; \beta, \left\{ c'_{i} \right\})}{\bar{F}^{1 \pi}(Q^{2}, W; \alpha, \left\{ c_{i} \right\})} - 1 \right\}  \hspace*{1pt} \frac{ \sigma^{\text{AO}, 2\pi}_{L} (Q_{0}^{2}, W)}{\sigma^{\text{AO},1\pi}_{L} (Q_{0}^{2}, W) + \sigma^{\text{AO},2\pi}_{L} (Q_{0}^{2}, W)}}{  1  + \left\{ \frac{\bar{F}^{2 \pi}(Q^{2}, W; \beta, \left\{ c'_{i} \right\})}{\bar{F}^{1 \pi}(Q^{2}, W; \alpha, \left\{ c_{i} \right\}) } - 1 \right\}  \hspace*{1pt} \frac{\sigma^{\text{AO}, 2\pi}_{T} (Q_{0}^{2}, W)}{\sigma^{\text{AO},1\pi}_{T} (Q_{0}^{2}, W) + \sigma^{\text{AO},2\pi}_{T} (Q_{0}^{2}, W)}  } \nonumber \\
+ &= R_{LT}^{\text{AO,dat.}} \left( Q_{0}^{2}, W \right)   \frac{  1 + \left\{ \frac{\bar{F}^{2 \pi}(Q^{2}, W; \beta, \left\{ c'_{i} \right\})}{\bar{F}^{1 \pi}(Q^{2}, W; \alpha, \left\{ c_{i} \right\})} - 1 \right\}  \hspace*{1pt} \frac{ \sigma^{\text{AO}, 2\pi}_{L} (Q_{0}^{2}, W)}{\sigma^{\text{AO}}_{L} (Q_{0}^{2}, W)}}{  1  + \left\{ \frac{\bar{F}^{2 \pi}(Q^{2}, W; \beta, \left\{ c'_{i} \right\})}{\bar{F}^{1 \pi}(Q^{2}, W; \alpha, \left\{ c_{i} \right\}) } - 1 \right\}  \hspace*{1pt} \frac{\sigma^{\text{AO}, 2\pi}_{T} (Q_{0}^{2}, W)}{\sigma^{\text{AO}}_{T} (Q_{0}^{2}, W)}  }  . \label{eq:RLTParDef}
+\end{align}
+Note that in case we would have the old 'normalized form' of fitting-functions, with $\bar{F}^{1 \pi}_{\text{norm.}}(Q_{0}^{2}, W; \alpha, \left\{ c_{i} \right\}) = \bar{F}^{2 \pi}_{\text{norm.}}(Q_{0}^{2}, W; \alpha, \left\{ c_{i} \right\}) = 1$, we would always have $R_{LT}^{\text{AO,par.}} \left( Q_{0}^{2}, W, E_{e}^{\text{meas.} }; \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) \equiv R_{LT}^{\text{AO,dat.}} \left( Q_{0}^{2}, W \right)$, \textit{by definition}! Therefore, in case of these normalized forms, a fit with penalty-techniques would make no sense! \\
+
+\underline{Comment:} the model defined above, in equations~\eqref{eq:OverallModelDef} to~\eqref{eq:F2PiBarDef} may also be made \textit{more flexible} by allowing the $1\pi$- and $2\pi$-components of the $L$ and $T$ cross-sections to vary independently of each other, with something like:
+\begin{align}
+ \tilde{\sigma}^{\text{AO}}_{T} (Q^{2}, W) &:= \bar{F}^{1 \pi}_{T} (Q^{2}, W; \alpha_{T}, \left\{ c_{T,i} \right\})  \hspace*{1pt} \sigma^{\text{AO}, 1\pi}_{T} (Q_{0}^{2}, W) + \bar{F}^{2 \pi}_{T} (Q^{2}, W; \beta_{T}, \left\{ c'_{T,i} \right\})  \hspace*{1pt} \sigma^{\text{AO}, 2\pi}_{T} (Q_{0}^{2}, W) , \label{eq:SigmaTAOModelDefII} \\
+ \tilde{\sigma}^{\text{AO}}_{L} (Q^{2}, W) &:=   \bar{F}^{1 \pi}_{L} (Q^{2}, W; \alpha_{L}, \left\{ c_{L,i} \right\})  \hspace*{1pt} \sigma^{\text{AO}, 1\pi}_{L} (Q_{0}^{2}, W) + \bar{F}^{2 \pi}_{L} (Q^{2}, W; \beta_{L}, \left\{ c'_{L,i} \right\})  \hspace*{1pt} \sigma^{\text{AO}, 2\pi}_{L} (Q_{0}^{2}, W) . \label{eq:SigmaLAOModelDefII} 
+ \end{align} 
+ This would of course double the number of fitting parameters according to
+ %
+ \begin{equation}
+   \left[ \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right] \longrightarrow \left[ \alpha_{T}, \beta_{T}, \left\{ c_{T,i} \right\}, \left\{ c'_{T,i} \right\}; \alpha_{L}, \beta_{L}, \left\{ c_{L,i} \right\}, \left\{ c'_{L,i} \right\} \right] , \label{eq:DoubleFitPars}
+ \end{equation}
+ %
+ and thus make the minimum-search more complicated/demanding. \\
+ 
+ Interestingly, the more general fit-approach defined in equations~\eqref{eq:SigmaTAOModelDefII},~\eqref{eq:SigmaLAOModelDefII} allows for the derivation of a more general version of expression~\eqref{eq:RLTParDef}, i.e.:
+ \begin{align}
+ &R_{LT}^{\text{AO,par.}} \left( Q_{0}^{2}, W, E_{e}^{\text{meas.} }; \alpha_{L,T}, \beta_{L,T}, \left\{ c_{(L,T),i} \right\}, \left\{ c'_{(L,T),i} \right\} \right) = \frac{\tilde{\sigma}^{\text{AO}}_{L} (Q_{0}^{2}, W; \alpha_{L}, \beta_{L}, \left\{ c_{L,i} \right\}, \left\{ c'_{L,i} \right\} )}{\tilde{\sigma}^{\text{AO}}_{T} (Q_{0}^{2}, W; \alpha_{T}, \beta_{T}, \left\{ c_{T,i} \right\}, \left\{ c'_{T,i} \right\} )} \nonumber \\
+ &=  \frac{\bar{F}^{1 \pi}_{L} (Q^{2}, W; \alpha_{L}, \left\{ c_{L,i} \right\})  \hspace*{1pt} \sigma^{\text{AO}, 1\pi}_{L} (Q_{0}^{2}, W) + \bar{F}^{2 \pi}_{L} (Q^{2}, W; \beta_{L}, \left\{ c'_{L,i} \right\})  \hspace*{1pt} \sigma^{\text{AO}, 2\pi}_{L} (Q_{0}^{2}, W)}{\bar{F}^{1 \pi}_{T} (Q^{2}, W; \alpha_{T}, \left\{ c_{T,i} \right\})  \hspace*{1pt} \sigma^{\text{AO}, 1\pi}_{T} (Q_{0}^{2}, W) + \bar{F}^{2 \pi}_{T} (Q^{2}, W; \beta_{T}, \left\{ c'_{T,i} \right\})  \hspace*{1pt} \sigma^{\text{AO}, 2\pi}_{T} (Q_{0}^{2}, W)} \nonumber \\
+ &= R_{LT}^{\text{AO,dat.}} \left( Q_{0}^{2}, W \right) \frac{\sigma^{\text{AO},1\pi}_{T} (Q_{0}^{2}, W) + \sigma^{\text{AO},2\pi}_{T} (Q_{0}^{2}, W)}{\sigma^{\text{AO},1\pi}_{L} (Q_{0}^{2}, W) + \sigma^{\text{AO},2\pi}_{L} (Q_{0}^{2}, W)} \nonumber \\
+ & \hspace*{12.5pt} \times \frac{\bar{F}^{1 \pi}_{L} (Q^{2}, W; \alpha_{L}, \left\{ c_{L,i} \right\})}{\bar{F}^{1 \pi}_{T} (Q^{2}, W; \alpha_{T}, \left\{ c_{T,i} \right\})} \frac{  \hspace*{1pt} \sigma^{\text{AO}, 1\pi}_{L} (Q_{0}^{2}, W) + \frac{\bar{F}^{2 \pi}_{L} (Q^{2}, W; \beta_{L}, \left\{ c'_{L,i} \right\})}{\bar{F}^{1 \pi}_{L} (Q^{2}, W; \alpha_{L}, \left\{ c_{L,i} \right\})}  \hspace*{1pt} \sigma^{\text{AO}, 2\pi}_{L} (Q_{0}^{2}, W)}{ \hspace*{1pt} \sigma^{\text{AO}, 1\pi}_{T} (Q_{0}^{2}, W) + \frac{\bar{F}^{2 \pi}_{T} (Q^{2}, W; \beta_{T}, \left\{ c'_{T,i} \right\})}{\bar{F}^{1 \pi}_{T} (Q^{2}, W; \alpha_{T}, \left\{ c_{T,i} \right\}) }  \hspace*{1pt} \sigma^{\text{AO}, 2\pi}_{T} (Q_{0}^{2}, W)} \nonumber \\
+ &= R_{LT}^{\text{AO,dat.}} \left( Q_{0}^{2}, W \right) \frac{\sigma^{\text{AO},1\pi}_{T} (Q_{0}^{2}, W) + \sigma^{\text{AO},2\pi}_{T} (Q_{0}^{2}, W)}{\sigma^{\text{AO},1\pi}_{L} (Q_{0}^{2}, W) + \sigma^{\text{AO},2\pi}_{L} (Q_{0}^{2}, W)} \frac{\bar{F}^{1 \pi}_{L} (Q^{2}, W; \alpha_{L}, \left\{ c_{L,i} \right\})}{\bar{F}^{1 \pi}_{T} (Q^{2}, W; \alpha_{T}, \left\{ c_{T,i} \right\})} \nonumber \\
+ & \hspace*{12.5pt} \times \frac{  \sigma^{\text{AO}, 1\pi}_{L} (Q_{0}^{2}, W) + \sigma^{\text{AO},2\pi}_{L} (Q_{0}^{2}, W) - \sigma^{\text{AO},2\pi}_{L} (Q_{0}^{2}, W) + \frac{\bar{F}^{2 \pi}_{L} (Q^{2}, W; \beta_{L}, \left\{ c'_{L,i} \right\})}{\bar{F}^{1 \pi}_{L} (Q^{2}, W; \alpha_{L}, \left\{ c_{L,i} \right\})}  \hspace*{1pt} \sigma^{\text{AO}, 2\pi}_{L} (Q_{0}^{2}, W)}{  \sigma^{\text{AO}, 1\pi}_{T} (Q_{0}^{2}, W) + \sigma^{\text{AO},2\pi}_{T} (Q_{0}^{2}, W) - \sigma^{\text{AO},2\pi}_{T} (Q_{0}^{2}, W) + \frac{\bar{F}^{2 \pi}_{T} (Q^{2}, W; \beta_{T}, \left\{ c'_{T,i} \right\})}{\bar{F}^{1 \pi}_{T} (Q^{2}, W; \alpha_{T}, \left\{ c_{T,i} \right\}) }  \hspace*{1pt} \sigma^{\text{AO}, 2\pi}_{T} (Q_{0}^{2}, W)} \nonumber \\ 
+ &= R_{LT}^{\text{AO,dat.}} \left( Q_{0}^{2}, W \right) \frac{\bar{F}^{1 \pi}_{L} (Q^{2}, W; \alpha_{L}, \left\{ c_{L,i} \right\})}{\bar{F}^{1 \pi}_{T} (Q^{2}, W; \alpha_{T}, \left\{ c_{T,i} \right\})}  \frac{  1 + \left\{ \frac{\bar{F}^{2 \pi}_{L} (Q^{2}, W; \beta_{L}, \left\{ c'_{L,i} \right\})}{\bar{F}^{1 \pi}_{L} (Q^{2}, W; \alpha_{L}, \left\{ c_{L,i} \right\})} - 1 \right\}  \hspace*{1pt} \frac{ \sigma^{\text{AO}, 2\pi}_{L} (Q_{0}^{2}, W)}{\sigma^{\text{AO},1\pi}_{L} (Q_{0}^{2}, W) + \sigma^{\text{AO},2\pi}_{L} (Q_{0}^{2}, W)}}{  1  + \left\{ \frac{\bar{F}^{2 \pi}_{T} (Q^{2}, W; \beta_{T}, \left\{ c'_{T,i} \right\})}{\bar{F}^{1 \pi}_{T} (Q^{2}, W; \alpha_{T}, \left\{ c_{T,i} \right\}) } - 1 \right\}  \hspace*{1pt} \frac{\sigma^{\text{AO}, 2\pi}_{T} (Q_{0}^{2}, W)}{\sigma^{\text{AO},1\pi}_{T} (Q_{0}^{2}, W) + \sigma^{\text{AO},2\pi}_{T} (Q_{0}^{2}, W)}  } \nonumber \\
+ &= R_{LT}^{\text{AO,dat.}}  \left( Q_{0}^{2}, W \right) \frac{\bar{F}^{1 \pi}_{L} (Q^{2}, W; \alpha_{L}, \left\{ c_{L,i} \right\})}{\bar{F}^{1 \pi}_{T} (Q^{2}, W; \alpha_{T}, \left\{ c_{T,i} \right\})}  \frac{  1 + \left\{ \frac{\bar{F}^{2 \pi}_{L} (Q^{2}, W; \beta_{L}, \left\{ c'_{L,i} \right\})}{\bar{F}^{1 \pi}_{L} (Q^{2}, W; \alpha_{L}, \left\{ c_{L,i} \right\})} - 1 \right\}  \hspace*{1pt} \frac{ \sigma^{\text{AO}, 2\pi}_{L} (Q_{0}^{2}, W)}{\sigma^{\text{AO}}_{L} (Q_{0}^{2}, W)}}{  1  + \left\{ \frac{\bar{F}^{2 \pi}_{T} (Q^{2}, W; \beta_{T}, \left\{ c'_{T,i} \right\})}{\bar{F}^{1 \pi}_{T} (Q^{2}, W; \alpha_{T}, \left\{ c_{T,i} \right\}) } - 1 \right\}  \hspace*{1pt} \frac{\sigma^{\text{AO}, 2\pi}_{T} (Q_{0}^{2}, W)}{\sigma^{\text{AO}}_{T} (Q_{0}^{2}, W)}  }  . \label{eq:RLTParDefII}
+\end{align}
+
+\end{document}
+

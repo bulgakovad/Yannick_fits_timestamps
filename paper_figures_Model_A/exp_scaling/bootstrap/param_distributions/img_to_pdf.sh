@@ -1,0 +1,1 @@
+for f in *.png; do  python3 -m   img2pdf "$f" -o "${f%.png}.pdf"; done

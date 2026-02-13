@@ -1,0 +1,169 @@
+
+%\documentclass[aps,prc,twocolumn,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-1}
+%\documentclass[aps,prc,superscriptaddress,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-1}
+%\documentclass[aps,prc,twocolumn,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-2}
+\documentclass[aps,prc,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-2}
+%\documentclass{article}
+%\usepackage{graphicx}% Include figure files
+%\setlength{\oddsidemargin}{-0.25in}
+%\setlength{\evensidemargin}{-0.25in}
+%\setlength{\topmargin}{0.in}
+%\setlength{\textheight}{8.7in}
+
+%Einstellungen der Seitenrnder
+\usepackage[inner=2.25cm,outer=2.25cm,top=1.0cm,bottom=2cm,includeheadfoot]{geometry}
+
+\setcounter{secnumdepth}{3}
+\setlength{\parindent}{0pt}
+
+\makeatletter
+\def\p@subsection{}
+\def\p@subsubsection{}
+\makeatother
+
+
+%\usepackage{natbib}
+%\usepackage{biblatex}
+\usepackage{amsmath}
+\usepackage[usenames]{color}
+\usepackage{epsfig}
+\usepackage{epstopdf}
+\usepackage{amssymb,amsmath}
+\usepackage{amsmath}
+\usepackage{subfig}
+\usepackage{epstopdf}
+\usepackage{sidecap}
+\usepackage{cases}
+%\usepackage{lineno,hyperref}
+\usepackage{enumitem}
+\usepackage{bm}
+\usepackage{overpic}
+\usepackage{upgreek}
+%\usepackage{floatrow}
+\usepackage{morefloats}
+\usepackage{xcolor}
+\usepackage{listings}
+
+
+\def \blue{\color{blue} }
+\def \remove{\color{Goldenrod} \tiny}
+\def \red{\color{red}}
+\def \green{\color{green} \bf}
+\definecolor{green}{rgb}{0,1.0,0}
+\definecolor{gray}{rgb}{0.4,0.4,0.4}
+\definecolor{black}{rgb}{0,0,0}
+\def \grey{\color{grey} }
+\def \black{\color{black} \bf}
+%\hypersetup{pdfpagemode=UseOC}
+
+
+
+\newcommand{\be}{\begin{eqnarray}}
+\newcommand{\ee}{\end{eqnarray}}
+\newcommand{\bc}{\begin{center}}
+\newcommand{\ec}{\end{center}}
+\newcommand{\beq}{\begin{eqnarray}}
+\newcommand{\eea}{\end{eqnarray}}
+
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\acal}{\bm{a}}
+\newcommand{\OcalTilde}{\tilde{\mathcal{O}}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Scal}{\mathcal{S}}
+
+\newcommand{\Real}{\text{Re}}
+\newcommand{\Imag}{\text{Im}}
+
+\newcommand{\HISKP}{Helmholtz-Institut f\"{u}r Strahlen- und Kernphysik, Universit\"{a}t Bonn, Germany}
+
+
+% \lstset{
+%   language=Fortran,
+%   basicstyle=\ttfamily\small,
+%   numbers=left,
+%   numberstyle=\tiny,
+%   frame=single,
+%   captionpos=b,
+%   breaklines=true,
+%   showstringspaces=false,
+% }
+
+
+\lstset{
+  language=Fortran,             % Set the language to Fortran
+  basicstyle=\ttfamily,         % Use a monospaced font
+  keywordstyle=\color{blue},    % Set keywords to blue
+  commentstyle=\color{green},   % Set comments to green
+  stringstyle=\color{red},      % Set strings to red
+  numbers=left,                 % Display line numbers on the left
+  numberstyle=\tiny\color{gray},% Set line number style
+  stepnumber=1,                 % Number every line
+  numbersep=5pt,                % Distance between line numbers and code
+  backgroundcolor=\color{white},% Set background color
+  showspaces=false,             % Don't display spaces
+  showstringspaces=false,       % Don't display string spaces
+  showtabs=false,               % Don't display tabs
+  frame=single,                 % Add a frame around the code
+  tabsize=4,                    % Set tab size
+  captionpos=b,                 % Position of the caption
+  breaklines=true,              % Break lines if they are too long
+  breakatwhitespace=true,       % Break lines at whitespace
+  escapeinside={\%*}{*)},       % Allow LaTeX commands inside code
+    commentstyle=\color{green},  % Default comment color
+  morecomment=[l][\color{red}]{\#},  % Custom comment delimiter and color
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+\allowdisplaybreaks
+
+\begin{itemize}
+ \item[$1)$] \underline{Model:} $(L,T)$-decomposition with 'exp\_scaling' \\
+ 
+ \underline{Definition:} $\sigma^{\text{tot.}}_{\text{AO}} (Q^{2}, W, E_{e}) := \bm{c}_{\text{units}} \left[ \tilde{\sigma}^{\text{AO}}_{T} (Q^{2}, W) + \epsilon (Q^{2}, W, E_{e}) \ast \tilde{\sigma}^{\text{AO}}_{L} (Q^{2}, W) \right] $ \\ \hspace*{131pt} $\ast \hspace*{1pt} \Gamma_{\text{Hand}} (Q^{2}, W, E_{e}) \hspace*{1pt} \mathcal{J} (Q^{2}, W, E_{e})$;  
+ \begin{align}
+ \text{with:} \hspace*{8pt} \tilde{\sigma}^{\text{AO}}_{T} (Q^{2}, W) &:= f(Q^{2}; \alpha) \frac{F_{2} (\omega' [Q^{2}, W], c_{1}, c_{2}, c_{3}, c_{4})}{F_{2} (\omega' [Q_{0}^{2}, W], c_{1}, c_{2}, c_{3}, c_{4})} \hspace*{1pt} \sigma^{\text{AO}}_{T,\text{input}} (Q_{0}^{2}, W) , \nonumber \\
+ \tilde{\sigma}^{\text{AO}}_{L} (Q^{2}, W) &:=   f(Q^{2}; \beta) \frac{F_{2} (\omega' [Q^{2}, W], c'_{1}, c'_{2}, c'_{3}, c'_{4})}{F_{2} (\omega' [Q_{0}^{2}, W], c'_{1}, c'_{2}, c'_{3}, c'_{4})} \hspace*{1pt} \sigma^{\text{AO}}_{L,\text{input}} (Q_{0}^{2}, W) , \nonumber \\
+ \epsilon (Q^{2}, W, E_{e}) &= \left[ 1 + 2 \left( 1 + \frac{\nu (Q^{2}, W)^{2}}{Q^{2}}  \right) \tan^{2} \frac{\theta_{e} (Q^{2}, W, E_{e})}{2} \right]^{-1} . \nonumber 
+ \end{align}
+ \\ \vspace*{1.5pt}
+ \underline{Kinematical functions and conversion-factors:} we have $\bm{c}_{\text{units}} = 389.379 $ and
+ \begin{align}
+  f(Q^{2}; \alpha) &:= \exp[\alpha (Q^{2} - Q_{0}^{2})]  \text{, } f(Q^{2}; \beta) := \exp[\beta (Q^{2} - Q_{0}^{2})] \nonumber \\
+  \Gamma_{\text{Hand}} (Q^{2}, W, E_{e}) &=  \frac{\alpha}{2 \pi^{2}} \frac{E_{e} - \nu (Q^{2}, W)}{E_{e}} \frac{K (W)}{Q^{2} \left[1 - \epsilon (Q^{2}, W, E_{e}) \right]}  , \nonumber \\
+  K(W) &= \frac{W^{2} - m_{N}^{2}}{2 m_{N}} \text{, } \nu (Q^{2}, W) = \frac{W^{2} + Q^{2} - m_{N}^{2}}{2 m_{N}} , \nonumber \\
+  \mathcal{J} (Q^{2}, W, E_{e}) &= \frac{\pi W}{m_{N} E_{e} \left[ E_{e} - \nu (Q^{2}, W) \right]} , \nonumber \\
+  \theta_{e} (Q^{2}, W, E_{e}) &= \arccos \left[ 1 - \frac{Q^{2}}{2 E_{e} \left( E_{e} - \nu (Q^{2}, W) \right)}  \right]  . \nonumber 
+ \end{align}
+
+ with~$\omega'[Q^{2},W] := 1 + W^{2}/Q^{2}$,~$Q_{0}^{2} = 2.774 \text{ GeV}^{2}$ and: \\
+ \textcolor{blue}{$\Rightarrow$} Satisfactory fit in data-region: \textcolor{green}{yes $\checkmark$}; Consistent behavior in extrapolation-region: \textcolor{green}{yes $\checkmark$}. 
+ 
+ \textcolor{blue}{$\ast)$} Parameter-results:
+ 
+ \begin{align}
+  \alpha &= -0.06913034 \pm \text{NaN} , \label{eq:ExpScalingParAlpha} \\
+  \beta &= -0.06264657 \pm \text{NaN}  , \label{eq:ExpScalingParBeta} \\
+  c_{1} &= -120.37950137 \pm \text{NaN} , \label{eq:ExpScalingParC1} \\
+  c_{2} &= 211.50776050 \pm \text{NaN}  , \label{eq:ExpScalingParC2} \\
+  c_{3} &= -540.76416847 \pm \text{NaN} , \label{eq:ExpScalingParC3} \\
+  c_{4} &= 385.70432000 \pm \text{NaN} , \label{eq:ExpScalingParC4} \\
+  c'_{1} &= -0.18843865 \pm \text{NaN}  , \label{eq:ExpScalingParCP1} \\
+  c'_{2} &= -0.90875864 \pm \text{NaN}  , \label{eq:ExpScalingParCP2} \\
+  c'_{3} &= 3.17455356 \pm \text{NaN}  . \label{eq:ExpScalingParCP3} \\
+  c'_{4} &= -3.55932877 \pm \text{NaN}  . \label{eq:ExpScalingParCP4}
+ \end{align}
+ 
+ 
+ 
+ 
+ 
+\end{itemize}
+
+
+
+\end{document}

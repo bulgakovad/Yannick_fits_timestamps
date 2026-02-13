@@ -1,0 +1,252 @@
+
+%\documentclass[aps,prc,twocolumn,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-1}
+%\documentclass[aps,prc,superscriptaddress,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-1}
+%\documentclass[aps,prc,twocolumn,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-2}
+\documentclass[aps,prc,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-2}
+%\documentclass{article}
+%\usepackage{graphicx}% Include figure files
+%\setlength{\oddsidemargin}{-0.25in}
+%\setlength{\evensidemargin}{-0.25in}
+%\setlength{\topmargin}{0.in}
+%\setlength{\textheight}{8.7in}
+
+%Einstellungen der Seitenrnder
+\usepackage[inner=2.25cm,outer=2.25cm,top=1.0cm,bottom=2cm,includeheadfoot]{geometry}
+
+\setcounter{secnumdepth}{3}
+\setlength{\parindent}{0pt}
+
+\makeatletter
+\def\p@subsection{}
+\def\p@subsubsection{}
+\makeatother
+
+
+%\usepackage{natbib}
+%\usepackage{biblatex}
+\usepackage{amsmath}
+\usepackage[usenames]{color}
+\usepackage{epsfig}
+\usepackage{epstopdf}
+\usepackage{amssymb,amsmath}
+\usepackage{amsmath}
+\usepackage{subfig}
+\usepackage{epstopdf}
+\usepackage{sidecap}
+\usepackage{cases}
+%\usepackage{lineno,hyperref}
+\usepackage{enumitem}
+\usepackage{bm}
+\usepackage{overpic}
+\usepackage{upgreek}
+%\usepackage{floatrow}
+\usepackage{morefloats}
+\usepackage{xcolor}
+\usepackage{listings}
+
+
+\def \blue{\color{blue} }
+\def \remove{\color{Goldenrod} \tiny}
+\def \red{\color{red}}
+\def \green{\color{green} \bf}
+\definecolor{green}{rgb}{0,1.0,0}
+\definecolor{gray}{rgb}{0.4,0.4,0.4}
+\definecolor{black}{rgb}{0,0,0}
+\def \grey{\color{grey} }
+\def \black{\color{black} \bf}
+%\hypersetup{pdfpagemode=UseOC}
+
+
+
+\newcommand{\be}{\begin{eqnarray}}
+\newcommand{\ee}{\end{eqnarray}}
+\newcommand{\bc}{\begin{center}}
+\newcommand{\ec}{\end{center}}
+\newcommand{\beq}{\begin{eqnarray}}
+\newcommand{\eea}{\end{eqnarray}}
+
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\acal}{\bm{a}}
+\newcommand{\OcalTilde}{\tilde{\mathcal{O}}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Scal}{\mathcal{S}}
+
+\newcommand{\Real}{\text{Re}}
+\newcommand{\Imag}{\text{Im}}
+
+\newcommand{\HISKP}{Helmholtz-Institut f\"{u}r Strahlen- und Kernphysik, Universit\"{a}t Bonn, Germany}
+
+
+% \lstset{
+%   language=Fortran,
+%   basicstyle=\ttfamily\small,
+%   numbers=left,
+%   numberstyle=\tiny,
+%   frame=single,
+%   captionpos=b,
+%   breaklines=true,
+%   showstringspaces=false,
+% }
+
+
+\lstset{
+  language=Fortran,             % Set the language to Fortran
+  basicstyle=\ttfamily,         % Use a monospaced font
+  keywordstyle=\color{blue},    % Set keywords to blue
+  commentstyle=\color{green},   % Set comments to green
+  stringstyle=\color{red},      % Set strings to red
+  numbers=left,                 % Display line numbers on the left
+  numberstyle=\tiny\color{gray},% Set line number style
+  stepnumber=1,                 % Number every line
+  numbersep=5pt,                % Distance between line numbers and code
+  backgroundcolor=\color{white},% Set background color
+  showspaces=false,             % Don't display spaces
+  showstringspaces=false,       % Don't display string spaces
+  showtabs=false,               % Don't display tabs
+  frame=single,                 % Add a frame around the code
+  tabsize=4,                    % Set tab size
+  captionpos=b,                 % Position of the caption
+  breaklines=true,              % Break lines if they are too long
+  breakatwhitespace=true,       % Break lines at whitespace
+  escapeinside={\%*}{*)},       % Allow LaTeX commands inside code
+    commentstyle=\color{green},  % Default comment color
+  morecomment=[l][\color{red}]{\#},  % Custom comment delimiter and color
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+\allowdisplaybreaks
+
+ As our fitting-model, we choose a decomposition into $(L,T)$-components with $Q^{2}$-evolution via 'exponential scaling'. In this model, the decomposition of the fully inclusive electroproduction cross-section reads as follows:
+ \begin{equation}
+  \sigma^{\text{tot.}}_{\text{AO}} (Q^{2}, W, E_{e}) := \bm{c}_{\text{units}} \left[ \tilde{\sigma}^{\text{AO}}_{T} (Q^{2}, W) + \epsilon (Q^{2}, W, E_{e}) \ast \tilde{\sigma}^{\text{AO}}_{L} (Q^{2}, W) \right] \Gamma_{\text{Hand}} (Q^{2}, W, E_{e}) \hspace*{1pt} \mathcal{J} (Q^{2}, W, E_{e}) . \label{eq:ModelBasicDef}
+ \end{equation}
+ Here, the individual 'extended' AO-model components, evolved in both $Q^{2}$ and $W$ via our fit, are defined as
+ \begin{align}
+ \text{with:} \hspace*{8pt} \tilde{\sigma}^{\text{AO}}_{T} (Q^{2}, W) &:= f(Q^{2}; \alpha) \frac{F_{2} (\omega' [Q^{2}, W], c_{1}, c_{2}, c_{3}, c_{4})}{F_{2} (\omega' [Q_{0}^{2}, W], c_{1}, c_{2}, c_{3}, c_{4})} \hspace*{1pt} \sigma^{\text{AO}}_{T,\text{input}} (Q_{0}^{2}, W) , \label{eq:SigmaTModelPar} \\
+ \tilde{\sigma}^{\text{AO}}_{L} (Q^{2}, W) &:=   f(Q^{2}; \beta) \frac{F_{2} (\omega' [Q^{2}, W], c'_{1}, c'_{2}, c'_{3}, c'_{4})}{F_{2} (\omega' [Q_{0}^{2}, W], c'_{1}, c'_{2}, c'_{3}, c'_{4})} \hspace*{1pt} \sigma^{\text{AO}}_{L,\text{input}} (Q_{0}^{2}, W) , \label{eq:SigmaLModelPar} 
+ \end{align}
+ with ($W$-extended up to $W = 2.5 \text{ GeV}$) AO-cross sections $\sigma^{\text{AO}}_{T,\text{input}} (Q_{0}^{2}, W)$ and $\sigma^{\text{AO}}_{L,\text{input}} (Q_{0}^{2}, W)$, defined at the \textit{anchor-point} of $Q^{2}_{0} = 2.774 \text{ GeV}^{2}$. Evolution in $Q^{2}$ proceeds via the exponential-scaling Ansatz described in section $\ldots$, namely:
+ \begin{equation}
+   f(Q^{2}; \alpha) := \exp[\alpha (Q^{2} - Q_{0}^{2})]  \text{, } f(Q^{2}; \beta) := \exp[\beta (Q^{2} - Q_{0}^{2})] .  \label{eq:ExpScalingPar}
+ \end{equation}
+ Furthermore, equations~\eqref{eq:SigmaTModelPar} and~\eqref{eq:SigmaLModelPar} contain what we call \textit{modified Breidenbach-Kuti functions}, i.e. phenomenological parametrizations analogous to those given in reference $\ldots$, with one \textit{additional term} of the order $\left( 1 - \frac{1}{\omega'} \right)^{6}$, in order to correctly capture the change in 'curvature' (i.e. second derivative), which happens in the high-$W$ region (i.e. $W \geq 2.0 \text{GeV}$) of the data as soon as $Q^{2}$ increases:
+ %
+ \begin{align}
+  F_{2} (\omega' [Q^{2}, W], c_{1}, c_{2}, c_{3}, c_{4}) &=  c_{1} \left( 1 - \frac{1}{\omega' [Q^{2}, W]} \right)^{3} + c_{2} \left( 1 - \frac{1}{\omega' [Q^{2}, W]} \right)^{4} +  c_{3} \left( 1 - \frac{1}{\omega' [Q^{2}, W]} \right)^{5} \nonumber \\
+  & \hspace*{11.5pt} + c_{4} \left( 1 - \frac{1}{\omega' [Q^{2}, W]} \right)^{6} , \label{eq:ModBKFunctionI}  \\
+  F_{2} (\omega' [Q^{2}, W], c'_{1}, c'_{2}, c'_{3}, c'_{4}) &=  c'_{1} \left( 1 - \frac{1}{\omega' [Q^{2}, W]} \right)^{3} + c'_{2} \left( 1 - \frac{1}{\omega' [Q^{2}, W]} \right)^{4} +  c'_{3} \left( 1 - \frac{1}{\omega' [Q^{2}, W]} \right)^{5} \nonumber \\
+  & \hspace*{11.5pt} + c'_{4} \left( 1 - \frac{1}{\omega' [Q^{2}, W]} \right)^{6} , \label{eq:ModBKFunctionII} 
+ \end{align}
+ %
+ with~$\omega'[Q^{2},W] := 1 + W^{2}/Q^{2}$. \\
+ Finally, our model-definition contains the unit conversion-factor $\bm{c}_{\text{units}} = 389.379 $, as well as further kinematics-dependent quantities given by the electron-polarization $\epsilon (Q^{2}, W, E_{e})$, photon-flux $\Gamma_{\text{Hand}} (Q^{2}, W, E_{e})$ and a Jacobian-factor $\mathcal{J} (Q^{2}, W, E_{e})$, where $E_{e}$ denotes the electron beam-energy. In more detail, these quantities are defined as follows:
+ \begin{align}
+ \epsilon (Q^{2}, W, E_{e}) &= \left[ 1 + 2 \left( 1 + \frac{\nu (Q^{2}, W)^{2}}{Q^{2}}  \right) \tan^{2} \frac{\theta_{e} (Q^{2}, W, E_{e})}{2} \right]^{-1} . \label{eq:EpsilonModelPar}  \\
+  \Gamma_{\text{Hand}} (Q^{2}, W, E_{e}) &=  \frac{\alpha}{2 \pi^{2}} \frac{E_{e} - \nu (Q^{2}, W)}{E_{e}} \frac{K (W)}{Q^{2} \left[1 - \epsilon (Q^{2}, W, E_{e}) \right]}  , \label{eq:PhotonFlux} \\
+  K(W) &= \frac{W^{2} - m_{N}^{2}}{2 m_{N}} \text{, } \nu (Q^{2}, W) = \frac{W^{2} + Q^{2} - m_{N}^{2}}{2 m_{N}} , \label{eq:KAndNu} \\
+  \mathcal{J} (Q^{2}, W, E_{e}) &= \frac{\pi W}{m_{N} E_{e} \left[ E_{e} - \nu (Q^{2}, W) \right]} , \label{eq:JacobianFactor} \\
+  \theta_{e} (Q^{2}, W, E_{e}) &= \arccos \left[ 1 - \frac{Q^{2}}{2 E_{e} \left( E_{e} - \nu (Q^{2}, W) \right)}  \right]  . \label{ThetaElectron} 
+ \end{align}
+ 
+ Our numerical fitting-procedure, with penalty to model-values for the ratio$R_{LT}$, proceeds as follows: in our global-minimum searches, we minimize the following total chisquare-function:
+ %
+ \begin{equation}
+ \chi^{2}_{\text{total}} \left( \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) := \chi^{2}_{\text{data}} \left( \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) + \Phi_{\text{penalty}} \left( \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) , \label{eq:Chi2TotalDef}
+\end{equation}
+ %
+ where the chisquare for \textit{data-only} is defined as follows
+ %
+ \begin{equation}
+  \chi^{2}_{\text{data}} \left( \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) = \sum_{\left\{Q^{2}_{i}, W_{j}\right\}}  \frac{\left[ \sigma^{\text{tot.}}_{\text{data}} (Q_{i}^{2}, W_{j}, E^{\text{meas.}}_{e} ) - \sigma^{\text{tot.}}_{\text{AO}} (Q_{i}^{2}, W_{j}, E^{\text{meas.}}_{e}; \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\})  \right]^{2}}{\Delta \sigma^{\text{tot.}}_{\text{data}} (Q_{i}^{2}, W_{j}, E^{\text{meas.}}_{e} ) ^{2}}  , \label{eq:Chi2DataDef} 
+ \end{equation}
+ %
+ and furthermore we add a \textit{penalty-term} $\Phi_{\text{penalty}}$, which puts us into the position to implement the above-mentioned \textit{constraints to $R_{LT}$-values coming from models}, via the following definition:
+ %
+ \begin{align}
+  &\Phi_{\text{penalty}} \left( \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) \nonumber \\
+  &:= \sum_{\left\{Q^{2}_{\text{model}, i}, W^{\text{model}}_{j}\right\}} \frac{\left[ R_{LT}^{\text{model}} \left( Q^{2}_{\text{model}, i}, W^{\text{model}}_{j} \right) - R_{LT}^{\text{AO,par.}} \left( Q^{2}_{\text{model}, i}, W^{\text{model}}_{j} ; \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\}\right)  \right]^{2}}{\left[ 0.3 \ast R_{LT}^{\text{model}} \left( Q^{2}_{\text{model}, i}, W^{\text{model}}_{j} \right)  \right]^{2}} . \label{eq:PenaltyTermDef}
+ \end{align}
+ %
+ In these definitions, the value-set~$\left\{Q^{2}_{i}, W_{j}\right\}$ denotes the set of data-points where measured data are given, whereas the value-set~$\left\{Q^{2}_{\text{model}, i}, W^{\text{model}}_{j}\right\}$ where the model-values for $R_{LT}$ are defined can be and generally is different from the data-binning. 
+ 
+Instead of enforcing hard constraints on $R_{LT}$, we introduce model information via our quadratic penalty term in the total $\chi^{2}$-function, Equation~\eqref{eq:PenaltyTermDef}. This approach allows the fit to balance direct experimental information against external model guidance in a continuous manner.
+Hard constraints would effectively fix $R_{LT}$ to prescribed values and thereby suppress potentially relevant information contained in the data, especially in kinematic regions where experimental sensitivity is non-negligible. In contrast, the penalty method permits controlled deviations from the model expectation when supported by the data, while still stabilizing the fit in regions where the data alone provide insufficient constraints.
+The chosen normalization of the penalty term ensures that the constraint remains soft and does not dominate the fit unless large deviations occur. \\
+ 
+ Furthermore, the model-$R_{LT}$-values occurring in the penalty-function~\eqref{eq:PenaltyTermDef} can come from in principle any model. In this discussion, we focus on results of an analysis using $R_{LT}$-values from the AO-model, as defined there at the anchor point of $Q^{2}_{0}$, and then extended as $Q^{2}$-independent constraint-functions to the whole fitted $Q^{2}$-range. As a final ingredient, the model-function $R_{LT}^{\text{AO,par.}}$ occurring in the definition~\eqref{eq:PenaltyTermDef} is defined as follows (cf. equations~\eqref{eq:SigmaTModelPar} and~\eqref{eq:SigmaLModelPar}):
+ %
+ \begin{equation}
+  R_{LT}^{\text{AO,par.}} \left( Q^{2}, W; \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\}\right) :=  \frac{\tilde{\sigma}^{\text{AO}}_{L} \left (Q^{2}, W ; \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) }{\tilde{\sigma}^{\text{AO}}_{T} \left (Q^{2}, W ; \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) }  . \label{eq:RLTParDef}
+ \end{equation}
+ %
+ The total $\chi^{2}$ function defined in equation~\eqref{eq:Chi2TotalDef} is non-linear in the fit parameters and thus can exhibit multiple local minima due to the combination of our $Q^{2}$-evolution, $W$-dependent shape parameters, and the additional $R_{LT}$ penalty-term. In order to reliably identify the global minimum, we employ a Monte Carlo minimization strategy with multiple randomly generated initial parameter-configurations. 
+
+Specifically, a large ensemble ($N_{\text{sampling}} = 5000$) of randomized initial parameter vectors $\left( \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right)$ is generated within physically reasonable ranges. For said ranges, we tried multiple variants, and found the following to yield the best results for the present analysis: $\alpha \in \left[ -4.5,0.0 \right]$, $\beta \in \left[ -4.5,0.0 \right]$, $\left\{ c_{i} \right\} \in \left[ -600.0,600.0 \right] $ and $\left\{ c'_{i} \right\} \in \left[ -600.0,600.0 \right] $. From the $N_{\text{sampling}} = 5000$ initial random-seeds, the subset with $N_{\text{simplex}} = 2000$ smallest values of $\chi^{2}_{\text{total}}$ is selected, and then a simplex-minimization (Minuit) is performed for each configuration in said subset. After the $N_{\text{simplex}} = 2000$ intermediate simplex-minimizations have converged, from their results another subset of $N_{\text{MIGRAD}} = 10$ best solutions is selected. Finally, parameter-configurations in this subset are used as initial conditions for $N_{\text{MIGRAD}} = 10$ gradient-based minimizations using MIGRAD (Minuit). The global best-fit solution is then selected as the parameter set yielding the smallest $\chi^{2}_{\text{total}}$.
+
+This approach was found to be essential in order to avoid convergence to shallow local minima, particularly for constrained fits involving model-based $R_{LT}$ penalty-terms stemming from models other than the AO-model. \\
+ 
+ It is quickly seen, that due to the linearity of the Breidenbach-Kuti functions in their fit-parameters (see equations~\eqref{eq:ModBKFunctionI} and~\eqref{eq:ModBKFunctionII}), the following relations hold:
+ %
+ \begin{align}
+  F_{2} (\omega' [Q^{2}, W], c_{1}, c_{2}, c_{3}, c_{4}) &= c_{1} \hspace*{1pt} F_{2} \left( \omega' [Q^{2}, W], 1.0, \frac{c_{2}}{c_{1}}, \frac{c_{3}}{c_{1}}, \frac{c_{4}}{c_{1}} \right) , \label{eq:BKReductionFormulaI} \\
+  F_{2} (\omega' [Q^{2}, W], c'_{1}, c'_{2}, c'_{3}, c'_{4}) &= c'_{1} \hspace*{1pt} F_{2} \left( \omega' [Q^{2}, W], 1.0, \frac{c'_{2}}{c'_{1}}, \frac{c'_{3}}{c'_{1}}, \frac{c'_{4}}{c'_{1}} \right) . \label{eq:BKReductionFormulaII}
+ \end{align}
+ %
+ It is now crucial to see, that due to the fact that the $F_{2}$-functions only appear in normalization-fractions in our model-definitions~\eqref{eq:SigmaTModelPar} and~\eqref{eq:SigmaLModelPar}, the common $c_{1}$- and $c'_{1}$-factors cancel out and we can encapsulate our final solution in terms of the following set of irreducible parameters:
+ %
+ \begin{equation}
+   \left\{ \alpha, \beta, r_{1} := \frac{c_{2}}{c_{1}} , r_{2} := \frac{c_{3}}{c_{1}} , r_{3} := \frac{c_{4}}{c_{1}} , r'_{1} := \frac{c'_{2}}{c'_{1}} , r'_{2} := \frac{c'_{3}}{c'_{1}} , r'_{3} := \frac{c'_{4}}{c'_{1}} \right\}  . \label{eq:IrredSetOfParams}
+ \end{equation}
+ %
+ In our current fitting-procedure, we however first run a global minimum-search in terms of the $c_{i}$ and $c'_{j}$, and then transform to the $r_{i}$ and $r'_{j}$ parameters after the fact. We make this choice, irrespective of the fact that the model can be fully expressed in terms of the irreducible parameter set 
+$\{ r_{i}, r'_{i} \}$ defined in Equation~\eqref{eq:IrredSetOfParams}, for the following reason.
+
+Empirically, we find that global minimum searches in the $c$-parameter space exhibit significantly improved numerical stability and convergence behavior, particularly in our Monte-Carlo-based minimization procedures using multiple randomly-generated initial conditions. This is likely attributed to the fact that the '$\chi^{2}$-landscapes' are smoother and more nicely behaved when expressed in terms of $c$-parameters, although the final solutions obtained are exactly the same, irrespective of being expressed in terms of $c$- or $r$-parameters. However, the smoothness of the $\chi^{2}$-landscape does indeed make a sizeable difference in case initial conditions are drawn randomly further-away from said invariant mathematical solutions, which is likely to happen in our Monte Carlo-based minimum search-method.
+
+After identifying the global minimum, the results are transformed into the physically irreducible $\{ r_{i}, r'_{i} \}$-representation, which is used for the presentation of final results and for the bootstrap-based uncertainty estimation (cf. the discussion further below).
+ 
+ \vspace*{12pt}
+ 
+ \textcolor{blue}{$\ast)$} \underline{Parameter-results, rounded to 3 significant digits:}
+ 
+
+\begin{table}[h]
+ \begin{tabular}{l|c|c|c}
+  \hline
+  \hline
+  Parameter:  &  AO-constrained Fit  &  Astrid-constrained Fit  &  CJ15-constrained Fit  \\
+  \hline
+  $\alpha$  &  $ -0.069 \pm 0.011$  & $ -0.074 \pm 0.011 $  & $ -0.119 \pm 0.009 $ \\
+  $\beta$  &  $ -0.063 \pm 0.011$  &  $ -0.166 \pm 0.034 $  &  $ -0.379 \pm 0.030 $  \\
+  $r_{1}$  &  $ -1.758 \pm 0.499$  &  $ -2.576 \pm 0.317 $  &  $  -2.508 \pm 0.252 $  \\
+  $r_{2}$  &  $ 4.495 \pm 0.852$  &  $ 5.907 \pm 0.587 $  &  $ 3.858 \pm 0.537 $  \\
+  $r_{3}$  &  $ -3.207 \pm 0.650$  &  $ -4.256 \pm 0.453 $  &  $ -2.347 \pm 0.380 $  \\
+  $r'_{1}$  &  $ 4.861 \pm 0.600$  &  $ -12.549 \pm 0.102 $  &   $ -13.726 \pm 0.127 $  \\
+  $r'_{2}$  &  $ -16.958 \pm 1.670$  &  $ 33.091 \pm 1.046 $  &  $ 46.761 \pm 1.150 $  \\
+  $r'_{3}$  &  $ 18.998 \pm 1.800$  &  $ -27.695 \pm 0.946 $  &  $ -52.834 \pm 2.480 $  \\
+  \hline
+  $\chi^{2}_{\text{total}}/\text{ndf}$  & $2.02$  &  $2.41$  & $2.58$ \\
+  $\chi^{2}_{\text{data}}/\text{ndf}$  &  $2.00$  & $2.01$  & $1.95$ \\
+  $\Phi_{\text{penalty}}/\text{ndf}$  &  $0.02$  &  $0.40$  & $0.63$ \\
+  \hline
+  \hline
+ \end{tabular}
+ \caption{We display values for model-parameters for $3$ different possible $R_{LT}$-constraints (statistical uncertainties stem from dedicated bootstrap-analysis; they are the standard-deviations evaluated from the boostrap-distributions of respective fit-parameters). Furthermore, the $\chi^{2}_{\text{total}}$, $\chi^{2}_{\text{data}}$ and $\Phi_{\text{penalty}}$ is quoted for every fit, normalized to the number of degrees of freedom, which is just estimated as~$\text{ndf} = N_{\text{data}} - N_{\text{parameters}}$.}
+ \label{tab:FitResults3Constraints}
+\end{table}
+ 
+\textbf{Statistical uncertainty estimation:} \\
+Statistical uncertainties of the fitted parameters $\left( \alpha, \beta, \left\{ r_{i} \right\}, \left\{ r'_{i} \right\} \right)$ are determined using a dedicated parametric bootstrap-procedure. Bootstrap-replicate data-sets are generated by fluctuating the measured cross-sections according to their experimental uncertainties (which result from published statistical and systematic uncertainties, added in quadrature), assuming Gaussian probability-distributions.
+
+For each bootstrap data-set, the full constrained fit procedure, including the $R_{LT}$ penalty term, is repeated starting from the global best-fit parameters $\left( \alpha, \beta, \left\{ r_{i} \right\}, \left\{ r'_{i} \right\} \right)$ which resulted from our global Monte Carlo-based minimum-search (cf. discussion further above). The resulting distributions of fit parameters are then used to extract statistical uncertainties, which are quoted as the standard deviations of the corresponding bootstrap distributions.
+
+This approach avoids reliance on local quadratic approximations of the $\chi^{2}$-surface close to the global minimum and is particularly well suited for non-linear models with correlated parameters and penalty terms. In particular, in case of the model parameterized as~\eqref{eq:ModelBasicDef}, said quadratic approximation using the 'MINUIT\_HESSE' method did not even result in any sensibly defined errors. This necessitated the use of bootstrap-based uncertainty estimation.
+
+
+
+\end{document}

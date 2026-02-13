@@ -1,0 +1,249 @@
+\documentclass[xcolor=dvipsnames]{beamer}
+
+\usepackage[english,ngerman]{babel}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{amssymb}
+%Fr den Header notwendig!
+\usepackage[percent]{overpic}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{wasysym}
+\usepackage{mathtools}
+\usepackage{stackrel}
+\usepackage{pifont}
+%\usepackage{mathfonts}
+
+\usepackage{booktabs}  % Nice tables
+\usepackage{multirow}  % Tables
+
+\usepackage{tabularx}
+\usepackage[11pt]{moresize}
+
+\usepackage{upgreek}
+\usepackage{bm}
+\usepackage{bbold}
+\usepackage{arydshln}
+
+\usepackage{units}
+\usepackage[makeroom]{cancel}
+\usepackage{pdfpages}
+\usepackage{xcolor,colortbl}
+
+\setbeamertemplate{enumerate item}[default]
+\setbeamertemplate{itemize item}[circle]
+
+\setbeamersize{text margin left=10pt}
+\setbeamersize{text margin right=10pt}
+\setbeamertemplate{navigation symbols}{}
+
+% \newcommand<>{\hover}[1]{\uncover#2{%
+% 	\begin{tikzpicture}[remember picture,overlay]%
+% 	\draw[fill,opacity=0.4] (current page.south west)
+% 	rectangle (current page.north east);
+% 	\node at (current page.center) {#1};
+% 	\end{tikzpicture}}
+% 	}
+
+\setbeamertemplate{frametitle}{ \centering{\insertframetitle} \\% \vspace*{-18pt}
+%\hfill\rule{0.95\paperwidth}{2pt}\hfill
+\hspace*{-10pt}\rule{\paperwidth}{2pt}
+%  \vspace*{-10pt}  \hspace*{-10pt}\rule[10pt]{\paperwidth}{1pt}
+   }
+
+% \setbeamertemplate{footline}{\color{Blue}
+% \rule[1pt]{\paperwidth}{1pt}
+% % \hfill\rule{0.95\paperwidth}{1pt}\hfill
+% \hspace*{10pt} \insertshortauthor \hfill \insertshorttitle \hfill \insertframenumber /\inserttotalframenumber \hspace*{10pt}
+% \vspace*{1pt}
+%    }
+
+%\setbeamertemplate{footline}{\color{Blue}
+%\rule[1pt]{\paperwidth}{1pt}
+% \hfill\rule{0.95\paperwidth}{1pt}\hfill
+%\hspace*{10pt} \insertshortauthor \hfill %\insertshorttitle \hfill \insertframenumber /17 \hspace*{10pt}
+%\vspace*{1pt}}
+
+\xdefinecolor{verylightgray}{rgb}{0.9,0.9,0.9}
+\definecolor{beamerblue}{RGB}{51,51,178}
+\setbeamercolor*{box1}{fg=black,bg=beamerblue}
+	      
+\definecolor{Blue}{RGB}{51,51,178}
+\definecolor{Red}{rgb}{1.0,0.0,0.0}
+\definecolor{ForestGreen}{rgb}{0.13, 0.55, 0.13}
+\definecolor{Gray}{rgb}{0.5, 0.5, 0.5}
+\definecolor{Cyan}{rgb}{0.0, 0.72, 0.99}
+
+\usecolortheme{rose}
+% \usecolortheme{dolphin}
+\usenavigationsymbolstemplate{}
+% \useinnertheme[outline]{chamfered}
+\useinnertheme{rounded}
+
+\title[Electroproduction project - prefactors and conventions]{}
+
+\author[Y. Wunderlich]{Yannick Wunderlich}
+\institute[Uni Bonn]{HISKP, University of Bonn}
+\date{March 23, 2023}
+\titlegraphic{\includegraphics[width=0.2\textwidth]{images/hiskp.pdf}
+	      \hspace{50pt}
+	      \includegraphics[width=0.35\textwidth]{images/UniversitaetBonn.png}
+	      }
+
+
+\begin{document}
+
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Pcal}{\mathcal{P}}
+
+%\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\OcalTilde}{\tilde{\mathcal{O}}}
+\newcommand{\Ccal}{\mathcal{C}}
+
+\newcommand{\xmark}{\ding{55}}
+
+
+\begin{frame}[t]
+\frametitle{Bootstrap with normalization $\&$ $f(Q^{2}; \alpha, n, \gamma)$ - I}
+\vspace*{-7.5pt}
+\begin{small}
+ \underline{Model:}  \\ \vspace*{2pt} \begin{scriptsize}
+ \begin{align}
+ \sigma^{\text{tot.}}_{\text{AO}} (Q^{2}, W) &= f(Q^{2}; \alpha, n) \frac{F_{2} (\omega' [Q^{2}, W], c_{1}, c_{2}, c_{3})}{F_{2} (\omega' [Q_{0}^{2}, W], c_{1}, c_{2}, c_{3})} \hspace*{1pt} \sigma^{1 \pi}_{\text{AO}} (Q_{0}^{2}, W) \nonumber \\
+ &  + f(Q^{2}; \beta, n') \frac{F_{2} (\omega' [Q^{2}, W], c'_{1}, c'_{2}, c'_{3})}{F_{2} (\omega' [Q_{0}^{2}, W], c'_{1}, c'_{2}, c'_{3})} \hspace*{1pt} \sigma^{2 \pi}_{\text{AO}} (Q_{0}^{2}, W) . \nonumber 
+ \end{align}
+\end{scriptsize} \\ \vspace*{10pt}
+ \underline{Form of scaling-functions:} we have
+ \begin{align}
+  f(Q^{2}; \alpha, n) &:= \frac{\alpha^{2 n}}{\left(\alpha^{2} + (Q^{2} - Q_{0}^{2})^{2} \right)^{n}}  , \nonumber \\
+  f(Q^{2}; \beta, n') &:= \frac{\beta^{2 n'}}{\left(\beta^{2} + (Q^{2} - Q_{0}^{2})^{2} \right)^{n'}}  . \nonumber
+ \end{align}
+\end{small}
+\end{frame}
+
+
+\begin{frame}[t]
+\frametitle{Bootstrap with normalization $\&$ $f(Q^{2}; \alpha, n, \gamma)$  - II}
+\vspace*{-6.75pt}
+\begin{small}
+Parameter-distributions from \underline{bootstrap analysis} of the whole $(Q^{2},W)$-plane: \\ \vspace*{-5.25pt}
+\begin{center}
+\begin{overpic}[width=0.28\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/plots/param_hist/hist_chi2ndf_all.png}
+  \end{overpic}
+\begin{overpic}[width=0.28\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/plots/param_hist/hist_chi2ndf_accepted.png}
+  \end{overpic} \\
+\begin{overpic}[width=0.215\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/plots/param_hist/hist_alpha.png}
+  \end{overpic}
+\begin{overpic}[width=0.215\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/plots/param_hist/hist_n.png}
+  \end{overpic} \\
+\begin{overpic}[width=0.215\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/plots/param_hist/hist_beta.png}
+  \end{overpic}
+\begin{overpic}[width=0.215\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/plots/param_hist/hist_nPr.png}
+  \end{overpic} \\
+\begin{overpic}[width=0.215\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/plots/param_hist/hist_r1.png}
+  \end{overpic}
+\begin{overpic}[width=0.215\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/plots/param_hist/hist_r2.png}
+  \end{overpic}
+\begin{overpic}[width=0.215\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/plots/param_hist/hist_rp1.png}
+  \end{overpic}
+\begin{overpic}[width=0.215\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/plots/param_hist/hist_rp2.png}
+  \end{overpic}
+\end{center}
+\end{small}
+\end{frame}
+
+
+\begin{frame}[t]
+\frametitle{Bootstrap with normalization $\&$ $f(Q^{2}; \alpha, n, \gamma)$  - III}
+\vspace*{-7.85pt}
+\begin{small}
+\underline{Global bootstrap-analysis} of the whole $(Q^{2},W)$-distribution: \\ \vspace*{-4pt}
+\begin{center}
+% \textcolor{blue}{\underline{Reaction $\gamma^{\ast} p \longrightarrow p \pi^{0}$, $W = 1.23 \text{ GeV}$}} \\ %\vspace*{-15pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/bands/w_slices/Wdist_Q2_2.774_bands.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/bands/w_slices/Wdist_Q2_3.244_bands.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/bands/w_slices/Wdist_Q2_3.793_bands.png}
+  \end{overpic} \hspace*{2pt}  \\ \vspace*{-11.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/bands/w_slices/Wdist_Q2_4.435_bands.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/bands/w_slices/Wdist_Q2_5.187_bands.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/bands/w_slices/Wdist_Q2_6.065_bands.png}
+  \end{overpic} \hspace*{2pt}  \\ \vspace*{-11.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/bands/w_slices/Wdist_Q2_7.093_bands.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/bands/w_slices/Wdist_Q2_8.294_bands.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/bands/w_slices/Wdist_Q2_9.699_bands.png}
+  \end{overpic} \hspace*{2pt}  
+\end{center}
+\end{small}
+\end{frame}
+
+
+\begin{frame}[t]
+\frametitle{Bootstrap with normalization $\&$ $f(Q^{2}; \alpha, n, \gamma)$  - IV}
+\vspace*{-7.85pt}
+\begin{small}
+\underline{'Prediction-plots'} for $Q^{2} \in \left\{ 11.25, 12.0, 14.0, 16.0, 18.0, \ldots, 30.0 \right\} \text{ GeV}^{2}$: \\ \vspace*{-4pt}
+\begin{center}
+% \textcolor{blue}{\underline{Reaction $\gamma^{\ast} p \longrightarrow p \pi^{0}$, $W = 1.23 \text{ GeV}$}} \\ %\vspace*{-15pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/bands/pred_q2/Wdist_Q2_11.250_PRED_bands.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/bands/pred_q2/Wdist_Q2_12.000_PRED_bands.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/bands/pred_q2/Wdist_Q2_14.000_PRED_bands.png}
+  \end{overpic} \hspace*{2pt}  \\ \vspace*{-11.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/bands/pred_q2/Wdist_Q2_16.000_PRED_bands.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/bands/pred_q2/Wdist_Q2_18.000_PRED_bands.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/bands/pred_q2/Wdist_Q2_20.000_PRED_bands.png}
+  \end{overpic} \hspace*{2pt}  \\ \vspace*{-11.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/bands/pred_q2/Wdist_Q2_22.500_PRED_bands.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/bands/pred_q2/Wdist_Q2_25.000_PRED_bands.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_norm_AlphaInv_Qn/bootstrap/bands/pred_q2/Wdist_Q2_30.000_PRED_bands.png}
+  \end{overpic} \hspace*{2pt}  
+\end{center}
+\end{small}
+\end{frame}
+
+
+\end{document}

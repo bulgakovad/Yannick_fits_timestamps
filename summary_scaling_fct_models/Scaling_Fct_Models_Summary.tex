@@ -1,0 +1,213 @@
+
+%\documentclass[aps,prc,twocolumn,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-1}
+%\documentclass[aps,prc,superscriptaddress,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-1}
+%\documentclass[aps,prc,twocolumn,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-2}
+\documentclass[aps,prc,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-2}
+%\documentclass{article}
+%\usepackage{graphicx}% Include figure files
+%\setlength{\oddsidemargin}{-0.25in}
+%\setlength{\evensidemargin}{-0.25in}
+%\setlength{\topmargin}{0.in}
+%\setlength{\textheight}{8.7in}
+
+%Einstellungen der Seitenrnder
+\usepackage[inner=2.25cm,outer=2.25cm,top=1.0cm,bottom=2cm,includeheadfoot]{geometry}
+
+\setcounter{secnumdepth}{3}
+\setlength{\parindent}{0pt}
+
+\makeatletter
+\def\p@subsection{}
+\def\p@subsubsection{}
+\makeatother
+
+
+%\usepackage{natbib}
+%\usepackage{biblatex}
+\usepackage{amsmath}
+\usepackage[usenames]{color}
+\usepackage{epsfig}
+\usepackage{epstopdf}
+\usepackage{amssymb,amsmath}
+\usepackage{amsmath}
+\usepackage{subfig}
+\usepackage{epstopdf}
+\usepackage{sidecap}
+\usepackage{cases}
+%\usepackage{lineno,hyperref}
+\usepackage{enumitem}
+\usepackage{bm}
+\usepackage{overpic}
+\usepackage{upgreek}
+%\usepackage{floatrow}
+\usepackage{morefloats}
+\usepackage{xcolor}
+\usepackage{listings}
+
+
+\def \blue{\color{blue} }
+\def \remove{\color{Goldenrod} \tiny}
+\def \red{\color{red}}
+\def \green{\color{green} \bf}
+\definecolor{green}{rgb}{0,1.0,0}
+\definecolor{gray}{rgb}{0.4,0.4,0.4}
+\definecolor{black}{rgb}{0,0,0}
+\def \grey{\color{grey} }
+\def \black{\color{black} \bf}
+%\hypersetup{pdfpagemode=UseOC}
+
+
+
+\newcommand{\be}{\begin{eqnarray}}
+\newcommand{\ee}{\end{eqnarray}}
+\newcommand{\bc}{\begin{center}}
+\newcommand{\ec}{\end{center}}
+\newcommand{\beq}{\begin{eqnarray}}
+\newcommand{\eea}{\end{eqnarray}}
+
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\acal}{\bm{a}}
+\newcommand{\OcalTilde}{\tilde{\mathcal{O}}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Scal}{\mathcal{S}}
+
+\newcommand{\Real}{\text{Re}}
+\newcommand{\Imag}{\text{Im}}
+
+\newcommand{\HISKP}{Helmholtz-Institut f\"{u}r Strahlen- und Kernphysik, Universit\"{a}t Bonn, Germany}
+
+
+% \lstset{
+%   language=Fortran,
+%   basicstyle=\ttfamily\small,
+%   numbers=left,
+%   numberstyle=\tiny,
+%   frame=single,
+%   captionpos=b,
+%   breaklines=true,
+%   showstringspaces=false,
+% }
+
+
+\lstset{
+  language=Fortran,             % Set the language to Fortran
+  basicstyle=\ttfamily,         % Use a monospaced font
+  keywordstyle=\color{blue},    % Set keywords to blue
+  commentstyle=\color{green},   % Set comments to green
+  stringstyle=\color{red},      % Set strings to red
+  numbers=left,                 % Display line numbers on the left
+  numberstyle=\tiny\color{gray},% Set line number style
+  stepnumber=1,                 % Number every line
+  numbersep=5pt,                % Distance between line numbers and code
+  backgroundcolor=\color{white},% Set background color
+  showspaces=false,             % Don't display spaces
+  showstringspaces=false,       % Don't display string spaces
+  showtabs=false,               % Don't display tabs
+  frame=single,                 % Add a frame around the code
+  tabsize=4,                    % Set tab size
+  captionpos=b,                 % Position of the caption
+  breaklines=true,              % Break lines if they are too long
+  breakatwhitespace=true,       % Break lines at whitespace
+  escapeinside={\%*}{*)},       % Allow LaTeX commands inside code
+    commentstyle=\color{green},  % Default comment color
+  morecomment=[l][\color{red}]{\#},  % Custom comment delimiter and color
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+\allowdisplaybreaks
+
+\begin{itemize}
+ \item[$1)$] \underline{Model:} exponential scaling
+ 
+ \begin{equation}
+  f(Q^{2}; \alpha) = \exp[\alpha (Q^{2} - Q_{0}^{2})]  \text{, } f(Q^{2}; \beta) = \exp[\beta (Q^{2} - Q_{0}^{2})] . \label{eq:ExpModel}
+ \end{equation}
+
+ \textcolor{blue}{$\Rightarrow$} Satisfactory fit in data-region: \textcolor{green}{yes $\checkmark$}; Consistent behavior in extrapolation-region: \textcolor{green}{yes $\checkmark$}. 
+ 
+ \item[$2)$] \underline{Model:} inverse-$Q^{4}$ behavior
+ 
+ \begin{equation}
+  f(Q^{2}; \alpha) = 1 + \alpha \left( \frac{[Q_{0}^{2}]^{2}}{[Q^{2}]^{2}} - 1 \right) \text{, } f(Q^{2}; \beta) = 1 + \beta \left( \frac{[Q_{0}^{2}]^{2}}{[Q^{2}]^{2}} - 1 \right) . \label{eq:InvQ4Model}
+ \end{equation}
+ 
+ \textcolor{blue}{$\Rightarrow$} Satisfactory fit in data-region: \textcolor{green}{yes $\checkmark$}; Consistent behavior in extrapolation-region: \textcolor{red}{no $\mathbb{X}$}. 
+ 
+ \item[$3)$] \underline{Model:} $Q^{- 4 n}$ behavior
+ 
+ \begin{equation}
+  f(Q^{2}; \alpha, n) = \frac{\alpha^{2 n}}{\left(\alpha^{2} + (Q^{2} - Q_{0}^{2})^{2} \right)^{n}} \text{, } f(Q^{2}; \beta, n') = \frac{\beta^{2 n'}}{\left(\beta^{2} + (Q^{2} - Q_{0}^{2})^{2} \right)^{n'}} . \label{eq:CutoffModel}
+ \end{equation}
+ 
+ \textcolor{blue}{$\Rightarrow$} Satisfactory fit in data-region: \textcolor{green}{yes $\checkmark$}; Consistent behavior in extrapolation-region: \textcolor{green}{yes $\checkmark$}.
+ 
+ \textcolor{blue}{Value:} With regards to fit-stability, i.e. probability of finding the global minimum in a more involved numerical search, as well as to the overall value of $\chi^{2}/\text{ndf}$, this model performs slightly better than the one proposed in equation~\eqref{eq:DipoleModel}.
+ 
+ \item[$4)$] \underline{Model:} dipole-type behavior
+ 
+ \begin{equation}
+  f(Q^{2}; \Lambda, n) = \frac{\left( 1 + \frac{Q^{2}}{\Lambda^{2}} \right)^{n}}{\left( 1 + \frac{Q_{0}^{2}}{\Lambda^{2}} \right)^{n}} \text{, } f(Q^{2}; \Lambda', n') = \frac{\left( 1 + \frac{Q^{2}}{\Lambda'^{2}} \right)^{n'}}{\left( 1 + \frac{Q_{0}^{2}}{\Lambda'^{2}} \right)^{n'}} . \label{eq:DipoleModel}
+ \end{equation}
+ 
+ \textcolor{blue}{$\Rightarrow$} Satisfactory fit in data-region: \textcolor{green}{yes $\checkmark$}; Consistent behavior in extrapolation-region: \textcolor{green}{yes $\checkmark$}.
+ 
+ \item[$5)$] \underline{Model:} $Q^{- 4 n}$ behavior with additional \textit{exponential damping} (one shared damping-parameter $\gamma$ for both the $1\pi$- and $2\pi$-components):
+ 
+ \begin{align}
+  f(Q^{2}; \alpha, n, \gamma) &= \exp \left[ \gamma \frac{Q^{2} - Q_{0}^{2}}{Q^{2} + Q_{0}^{2}}  \right] \frac{\alpha^{2 n}}{\left(\alpha^{2} + (Q^{2} - Q_{0}^{2})^{2} \right)^{n}} \text{, } \label{eq:ExpDampAlphaModelI} \\ 
+  f(Q^{2}; \beta, n', \gamma) &= \exp \left[ \gamma \frac{Q^{2} - Q_{0}^{2}}{Q^{2} + Q_{0}^{2}}  \right] \frac{\beta^{2 n'}}{\left(\beta^{2} + (Q^{2} - Q_{0}^{2})^{2} \right)^{n'}} . \label{eq:ExpDampAlphaModelII}
+ \end{align}
+ 
+ \textcolor{blue}{$\Rightarrow$} Satisfactory fit in data-region: \textcolor{green}{yes $\checkmark$}; Consistent behavior in extrapolation-region: \textcolor{green}{(well $\ldots$ $\checkmark$)}.
+ 
+ \item[$6)$] \underline{Model:} $Q^{- 4 n}$ behavior with additional \textit{exponential damping} (one individual damping-parameter $\gamma$, $\gamma'$ for both the $1\pi$- and $2\pi$-components):
+ 
+ \begin{align}
+  f(Q^{2}; \alpha, n, \gamma) &= \exp \left[ \gamma \frac{Q^{2} - Q_{0}^{2}}{Q^{2} + Q_{0}^{2}}  \right] \frac{\alpha^{2 n}}{\left(\alpha^{2} + (Q^{2} - Q_{0}^{2})^{2} \right)^{n}} \text{, } \label{eq:ExpDampAlphaModelBI} \\ 
+  f(Q^{2}; \beta, n', \gamma') &= \exp \left[ \gamma' \frac{Q^{2} - Q_{0}^{2}}{Q^{2} + Q_{0}^{2}}  \right] \frac{\beta^{2 n'}}{\left(\beta^{2} + (Q^{2} - Q_{0}^{2})^{2} \right)^{n'}} . \label{eq:ExpDampAlphaModelBII}
+ \end{align}
+ 
+ \textcolor{blue}{$\Rightarrow$} Satisfactory fit in data-region: \textcolor{green}{yes $\checkmark$}; Consistent behavior in extrapolation-region: \textcolor{green}{(yes $\checkmark$)}.
+ 
+ \item[$7)$] \underline{Model:} $Q^{- 4 n}$ behavior with additional \textit{exponential damping} (one individual damping-parameter $\gamma$, $\gamma'$ for both the $1\pi$- and $2\pi$-components, less soft damping behavior):
+ 
+ \begin{align}
+  f(Q^{2}; \alpha, n, \gamma) &= \exp \left[ \gamma (Q^{2} - Q_{0}^{2})  \right] \frac{\alpha^{2 n}}{\left(\alpha^{2} + (Q^{2} - Q_{0}^{2})^{2} \right)^{n}} \text{, } \label{eq:ExpDampAlphaModelCI} \\ 
+  f(Q^{2}; \beta, n', \gamma') &= \exp \left[ \gamma' (Q^{2} - Q_{0}^{2})  \right] \frac{\beta^{2 n'}}{\left(\beta^{2} + (Q^{2} - Q_{0}^{2})^{2} \right)^{n'}} . \label{eq:ExpDampAlphaModelCII}
+ \end{align}
+ 
+ \textcolor{blue}{$\Rightarrow$} Satisfactory fit in data-region: \textcolor{green}{yes $\checkmark$}; Consistent behavior in extrapolation-region: \textcolor{green}{(yes $\checkmark$)}.
+ 
+ \textcolor{blue}{Value:} This model has, up to this point, yielded the best combination of good description of data in the measured region ($\chi^{2}/\text{ndf} \simeq 1.75$ for the global fit), as well as reasonable extrapolations to the higher-$Q^{2}$-region!
+ 
+ \item[$8)$] \underline{Model:} dipole-behavior with additional \textit{soft exponential damping} (one individual damping-parameter $\gamma$, $\gamma'$ for both the $1\pi$- and $2\pi$-components):
+ 
+ \begin{align}
+  f(Q^{2}; \Lambda, n, \gamma) &= \exp \left[ \gamma \frac{Q^{2} - Q_{0}^{2}}{Q^{2} + Q_{0}^{2}}  \right] \frac{\left( 1 + \frac{Q^{2}}{\Lambda^{2}} \right)^{n}}{\left( 1 + \frac{Q_{0}^{2}}{\Lambda^{2}} \right)^{n}} \text{, } \label{eq:ExpDampDipoleModelExpI} \\ 
+  f(Q^{2}; \Lambda', n', \gamma') &= \exp \left[ \gamma' \frac{Q^{2} - Q_{0}^{2}}{Q^{2} + Q_{0}^{2}}  \right] \frac{\left( 1 + \frac{Q^{2}}{\Lambda'^{2}} \right)^{n'}}{\left( 1 + \frac{Q_{0}^{2}}{\Lambda'^{2}} \right)^{n'}} . \label{eq:ExpDampDipoleModelExpII}
+ \end{align}
+ 
+ \textcolor{blue}{$\Rightarrow$} Satisfactory fit in data-region: \textcolor{green}{yes $\checkmark$}; Consistent behavior in extrapolation-region: \textcolor{green}{(yes $\checkmark$)}.
+ 
+ \item[$9)$] \underline{Model:} dipole-behavior with additional \textit{less-soft exponential damping} (one individual damping-parameter $\gamma$, $\gamma'$ for both the $1\pi$- and $2\pi$-components, less soft damping behavior):
+ 
+ \begin{align}
+  f(Q^{2}; \Lambda, n, \gamma) &= \exp \left[ \gamma (Q^{2} - Q_{0}^{2})  \right] \frac{\left( 1 + \frac{Q^{2}}{\Lambda^{2}} \right)^{n}}{\left( 1 + \frac{Q_{0}^{2}}{\Lambda^{2}} \right)^{n}} \text{, } \label{eq:ExpDampDipoleModelExp2I} \\ 
+  f(Q^{2}; \Lambda', n', \gamma') &= \exp \left[ \gamma' (Q^{2} - Q_{0}^{2})  \right] \frac{\left( 1 + \frac{Q^{2}}{\Lambda'^{2}} \right)^{n'}}{\left( 1 + \frac{Q_{0}^{2}}{\Lambda'^{2}} \right)^{n'}} . \label{eq:ExpDampDipoleModelExp2II}
+ \end{align}
+ 
+ \textcolor{blue}{$\Rightarrow$} Satisfactory fit in data-region: \textcolor{green}{yes $\checkmark$}; Consistent behavior in extrapolation-region: \textcolor{green}{(yes $\checkmark$)}. \\
+ 
+ \textcolor{red}{However:} This model seems to favor 'weird' looking solutions, with large-negative values for $n$, as well as small positve values (!) for $\gamma, \gamma'$.
+ 
+ 
+\end{itemize}
+
+
+
+\end{document}

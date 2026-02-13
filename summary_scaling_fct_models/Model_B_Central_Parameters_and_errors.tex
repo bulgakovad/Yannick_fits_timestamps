@@ -1,0 +1,197 @@
+
+%\documentclass[aps,prc,twocolumn,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-1}
+%\documentclass[aps,prc,superscriptaddress,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-1}
+%\documentclass[aps,prc,twocolumn,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-2}
+\documentclass[aps,prc,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-2}
+%\documentclass{article}
+%\usepackage{graphicx}% Include figure files
+%\setlength{\oddsidemargin}{-0.25in}
+%\setlength{\evensidemargin}{-0.25in}
+%\setlength{\topmargin}{0.in}
+%\setlength{\textheight}{8.7in}
+
+%Einstellungen der Seitenrnder
+\usepackage[inner=2.25cm,outer=2.25cm,top=1.0cm,bottom=2cm,includeheadfoot]{geometry}
+
+\setcounter{secnumdepth}{3}
+\setlength{\parindent}{0pt}
+
+\makeatletter
+\def\p@subsection{}
+\def\p@subsubsection{}
+\makeatother
+
+
+%\usepackage{natbib}
+%\usepackage{biblatex}
+\usepackage{amsmath}
+\usepackage[usenames]{color}
+\usepackage{epsfig}
+\usepackage{epstopdf}
+\usepackage{amssymb,amsmath}
+\usepackage{amsmath}
+\usepackage{subfig}
+\usepackage{epstopdf}
+\usepackage{sidecap}
+\usepackage{cases}
+%\usepackage{lineno,hyperref}
+\usepackage{enumitem}
+\usepackage{bm}
+\usepackage{overpic}
+\usepackage{upgreek}
+%\usepackage{floatrow}
+\usepackage{morefloats}
+\usepackage{xcolor}
+\usepackage{listings}
+
+
+\def \blue{\color{blue} }
+\def \remove{\color{Goldenrod} \tiny}
+\def \red{\color{red}}
+\def \green{\color{green} \bf}
+\definecolor{green}{rgb}{0,1.0,0}
+\definecolor{gray}{rgb}{0.4,0.4,0.4}
+\definecolor{black}{rgb}{0,0,0}
+\def \grey{\color{grey} }
+\def \black{\color{black} \bf}
+%\hypersetup{pdfpagemode=UseOC}
+
+
+
+\newcommand{\be}{\begin{eqnarray}}
+\newcommand{\ee}{\end{eqnarray}}
+\newcommand{\bc}{\begin{center}}
+\newcommand{\ec}{\end{center}}
+\newcommand{\beq}{\begin{eqnarray}}
+\newcommand{\eea}{\end{eqnarray}}
+
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\acal}{\bm{a}}
+\newcommand{\OcalTilde}{\tilde{\mathcal{O}}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Scal}{\mathcal{S}}
+
+\newcommand{\Real}{\text{Re}}
+\newcommand{\Imag}{\text{Im}}
+
+\newcommand{\HISKP}{Helmholtz-Institut f\"{u}r Strahlen- und Kernphysik, Universit\"{a}t Bonn, Germany}
+
+
+% \lstset{
+%   language=Fortran,
+%   basicstyle=\ttfamily\small,
+%   numbers=left,
+%   numberstyle=\tiny,
+%   frame=single,
+%   captionpos=b,
+%   breaklines=true,
+%   showstringspaces=false,
+% }
+
+
+\lstset{
+  language=Fortran,             % Set the language to Fortran
+  basicstyle=\ttfamily,         % Use a monospaced font
+  keywordstyle=\color{blue},    % Set keywords to blue
+  commentstyle=\color{green},   % Set comments to green
+  stringstyle=\color{red},      % Set strings to red
+  numbers=left,                 % Display line numbers on the left
+  numberstyle=\tiny\color{gray},% Set line number style
+  stepnumber=1,                 % Number every line
+  numbersep=5pt,                % Distance between line numbers and code
+  backgroundcolor=\color{white},% Set background color
+  showspaces=false,             % Don't display spaces
+  showstringspaces=false,       % Don't display string spaces
+  showtabs=false,               % Don't display tabs
+  frame=single,                 % Add a frame around the code
+  tabsize=4,                    % Set tab size
+  captionpos=b,                 % Position of the caption
+  breaklines=true,              % Break lines if they are too long
+  breakatwhitespace=true,       % Break lines at whitespace
+  escapeinside={\%*}{*)},       % Allow LaTeX commands inside code
+    commentstyle=\color{green},  % Default comment color
+  morecomment=[l][\color{red}]{\#},  % Custom comment delimiter and color
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+\allowdisplaybreaks
+
+\textbf{! Remark:} Here we show results for our fit 'Model B', i.e. involving pseudo-data at $Q^{2} = \{ 12, 14, 16, 18 \} \text{ GeV}^{2}$, which are meant to \textit{guide} our model solution. Furthermore, errors shown here result from bootstrap applied to the 'sweetspot-fit' results \textbf{!}
+
+\begin{itemize}
+ \item[$1)$] \underline{Model:} 'exp\_scaling' \\
+ 
+ %
+ \begin{align}
+ \sigma^{\text{tot.}}_{\text{AO}} (Q^{2}, W) &= f(Q^{2}; \alpha) \frac{F_{2} (\omega' [Q^{2}, W], c_{1}, c_{2}, c_{3})}{F_{2} (\omega' [Q_{0}^{2}, W], c_{1}, c_{2}, c_{3})} \hspace*{1pt} \sigma^{1 \pi}_{\text{AO}} (Q_{0}^{2}, W) \nonumber \\
+ &  + f(Q^{2}; \beta) \frac{F_{2} (\omega' [Q^{2}, W], c'_{1}, c'_{2}, c'_{3})}{F_{2} (\omega' [Q_{0}^{2}, W], c'_{1}, c'_{2}, c'_{3})} \hspace*{1pt} \sigma^{2 \pi}_{\text{AO}} (Q_{0}^{2}, W) , \label{eq:ExpScalingInclCSPar} 
+ \end{align}
+ %
+ with~$\omega'[Q^{2},W] := 1 + W^{2}/Q^{2}$,~$Q_{0}^{2} = 2.774 \text{ GeV}^{2}$ and:
+ %
+ \begin{equation}
+  f(Q^{2}; \alpha) = \exp[\alpha (Q^{2} - Q_{0}^{2})]  \text{, } f(Q^{2}; \beta) = \exp[\beta (Q^{2} - Q_{0}^{2})] . \label{eq:ExpModel}
+ \end{equation}
+ %
+ \textcolor{blue}{$\Rightarrow$} Satisfactory fit in data-region: \textcolor{green}{yes $\checkmark$}; Consistent behavior in extrapolation-region: \textcolor{green}{yes $\checkmark$}. 
+ 
+ \textcolor{blue}{$\ast)$} Parameter-results for the '\textit{central $(b=0)$}' model ('upper' and 'lower' errors from bootstrap):
+ 
+ \begin{align}
+  \alpha &= -0.6845207908546895^{+ 0.07002433690072685 }_{- 0.048310825325314055 }  , \label{eq:ExpScalingParAlpha} \\
+  \beta &= -0.27354232364619757^{+ 0.0057892795059519275 }_{- 0.006290193286365875 }  , \label{eq:ExpScalingParBeta} \\
+  c_{1} &= 1.0  , \label{eq:ExpScalingParC1} \\
+  c_{2} &= -3.675384414328346^{+ 0.14700799572305367 }_{- 0.18973402675297812 }  , \label{eq:ExpScalingParC2} \\
+  c_{3} &=  5.870386625236677^{+ 1.272270276318726 }_{- 0.503422213191258 } , \label{eq:ExpScalingParC3} \\
+  c'_{1} &= 1.0  , \label{eq:ExpScalingParCP1} \\
+  c'_{2} &= -6.053619746721776^{+ 0.1106314609116188 }_{- 0.14699458735401016 }  , \label{eq:ExpScalingParCP2} \\
+  c'_{3} &= 13.440250934885638^{+ 0.5062872961145235 }_{- 0.44687548833002744 }  . \label{eq:ExpScalingParCP3}
+ \end{align}
+ 
+ 
+ \item[$2)$] \underline{Model:} 'AlphaInv\_Qn\_Exp'
+ 
+ %
+ \begin{align}
+ \sigma^{\text{tot.}}_{\text{AO}} (Q^{2}, W) &= f(Q^{2}; \alpha, n, \gamma) \frac{F_{2} (\omega' [Q^{2}, W], c_{1}, c_{2}, c_{3})}{F_{2} (\omega' [Q_{0}^{2}, W], c_{1}, c_{2}, c_{3})} \hspace*{1pt} \sigma^{1 \pi}_{\text{AO}} (Q_{0}^{2}, W) \nonumber \\
+ &  + f(Q^{2}; \beta, n', \gamma') \frac{F_{2} (\omega' [Q^{2}, W], c'_{1}, c'_{2}, c'_{3})}{F_{2} (\omega' [Q_{0}^{2}, W], c'_{1}, c'_{2}, c'_{3})} \hspace*{1pt} \sigma^{2 \pi}_{\text{AO}} (Q_{0}^{2}, W) , \label{eq:AlphaInvQnExpInclCSPar} 
+ \end{align}
+ %
+ with~$\omega'[Q^{2},W] := 1 + W^{2}/Q^{2}$,~$Q_{0}^{2} = 2.774 \text{ GeV}^{2}$ and:
+ %
+ \begin{align}
+  f(Q^{2}; \alpha, n, \gamma) &= \exp \left[ \gamma (Q^{2} - Q_{0}^{2})  \right] \frac{\alpha^{2 n}}{\left(\alpha^{2} + (Q^{2} - Q_{0}^{2})^{2} \right)^{n}} \text{, } \label{eq:ExpDampAlphaModelCI} \\ 
+  f(Q^{2}; \beta, n', \gamma') &= \exp \left[ \gamma' (Q^{2} - Q_{0}^{2})  \right] \frac{\beta^{2 n'}}{\left(\beta^{2} + (Q^{2} - Q_{0}^{2})^{2} \right)^{n'}} . \label{eq:ExpDampAlphaModelCII}
+ \end{align}
+ %
+ 
+ \textcolor{blue}{$\Rightarrow$} Satisfactory fit in data-region: \textcolor{green}{yes $\checkmark$}; Consistent behavior in extrapolation-region: \textcolor{green}{(yes $\checkmark$)}.
+ 
+ \textcolor{blue}{$\ast)$} Parameter-results for the '\textit{central $(b=0)$}' model ('upper' and 'lower' errors from bootstrap): 
+
+ \begin{align}
+  \alpha &= 1.612416144761595^{+ 0.06778789456939172 }_{- 0.08172929418659725 }  , \label{eq:AlphaInvQnExpParAlpha} \\
+  n &= 0.7020159890608482^{+ 0.056968032219023246 }_{- 0.05730634137344326 }  , \label{eq:AlphaInvQnExpParN} \\
+  \gamma &= -0.01990818031008597^{+ 0.018765020536423843 }_{- 0.015342033846291667 }  , \label{eq:AlphaInvQnExpParGamma} \\
+  \beta &=  0.3205479976817192^{+ 0.04169167097607357 }_{- 0.03980471146209957 } , \label{eq:AlphaInvQnExpParBeta} \\
+  n' &=  0.26236155341925244^{+ 0.024072233112077623 }_{- 0.021325788113254612 } , \label{eq:AlphaInvQnExpParNPrime} \\
+  \gamma' &= -0.03498501017635631^{+ 0.014735328785940367 }_{- 0.011947579375199024 }  , \label{eq:AlphaInvQnExpParGammaPrime} \\
+  c_{1} &= 1.0  , \label{eq:AlphaInvQnExpParC1} \\
+  c_{2} &= -42.343048915397254^{+ 13.137227543064188 }_{- 10.496375502681175 }  , \label{eq:AlphaInvQnExpParC2} \\
+  c_{3} &= -446.4529943934292^{+ 26.15242281741257 }_{- 16.46452220979819 }  , \label{eq:AlphaInvQnExpParC3} \\
+  c'_{1} &= 1.0  , \label{eq:AlphaInvQnExpParCP1} \\
+  c'_{2} &= -18.41721619580883^{+ 2.1588878630188404 }_{- 2.6908163177003956 }  , \label{eq:AlphaInvQnExpParCP2} \\
+  c'_{3} &= 119.42638963631846^{+ 32.90242070184338 }_{- 26.053038675646135 }  . \label{eq:AlphaInvQnExpParCP3}
+ \end{align}
+ 
+ 
+\end{itemize}
+
+
+
+\end{document}

@@ -1,0 +1,184 @@
+
+%\documentclass[aps,prc,twocolumn,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-1}
+%\documentclass[aps,prc,superscriptaddress,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-1}
+%\documentclass[aps,prc,twocolumn,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-2}
+\documentclass[aps,prc,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-2}
+%\documentclass{article}
+%\usepackage{graphicx}% Include figure files
+%\setlength{\oddsidemargin}{-0.25in}
+%\setlength{\evensidemargin}{-0.25in}
+%\setlength{\topmargin}{0.in}
+%\setlength{\textheight}{8.7in}
+
+%Einstellungen der Seitenrnder
+\usepackage[inner=2.25cm,outer=2.25cm,top=1.0cm,bottom=2cm,includeheadfoot]{geometry}
+
+\setcounter{secnumdepth}{3}
+\setlength{\parindent}{0pt}
+
+\makeatletter
+\def\p@subsection{}
+\def\p@subsubsection{}
+\makeatother
+
+
+%\usepackage{natbib}
+%\usepackage{biblatex}
+\usepackage{amsmath}
+\usepackage[usenames]{color}
+\usepackage{epsfig}
+\usepackage{epstopdf}
+\usepackage{amssymb,amsmath}
+\usepackage{amsmath}
+\usepackage{subfig}
+\usepackage{epstopdf}
+\usepackage{sidecap}
+\usepackage{cases}
+%\usepackage{lineno,hyperref}
+\usepackage{enumitem}
+\usepackage{bm}
+\usepackage{overpic}
+\usepackage{upgreek}
+%\usepackage{floatrow}
+\usepackage{morefloats}
+\usepackage{xcolor}
+\usepackage{listings}
+
+
+\def \blue{\color{blue} }
+\def \remove{\color{Goldenrod} \tiny}
+\def \red{\color{red}}
+\def \green{\color{green} \bf}
+\definecolor{green}{rgb}{0,1.0,0}
+\definecolor{gray}{rgb}{0.4,0.4,0.4}
+\definecolor{black}{rgb}{0,0,0}
+\def \grey{\color{grey} }
+\def \black{\color{black} \bf}
+%\hypersetup{pdfpagemode=UseOC}
+
+
+
+\newcommand{\be}{\begin{eqnarray}}
+\newcommand{\ee}{\end{eqnarray}}
+\newcommand{\bc}{\begin{center}}
+\newcommand{\ec}{\end{center}}
+\newcommand{\beq}{\begin{eqnarray}}
+\newcommand{\eea}{\end{eqnarray}}
+
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\acal}{\bm{a}}
+\newcommand{\OcalTilde}{\tilde{\mathcal{O}}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Scal}{\mathcal{S}}
+
+\newcommand{\Real}{\text{Re}}
+\newcommand{\Imag}{\text{Im}}
+
+\newcommand{\HISKP}{Helmholtz-Institut f\"{u}r Strahlen- und Kernphysik, Universit\"{a}t Bonn, Germany}
+
+
+% \lstset{
+%   language=Fortran,
+%   basicstyle=\ttfamily\small,
+%   numbers=left,
+%   numberstyle=\tiny,
+%   frame=single,
+%   captionpos=b,
+%   breaklines=true,
+%   showstringspaces=false,
+% }
+
+
+\lstset{
+  language=Fortran,             % Set the language to Fortran
+  basicstyle=\ttfamily,         % Use a monospaced font
+  keywordstyle=\color{blue},    % Set keywords to blue
+  commentstyle=\color{green},   % Set comments to green
+  stringstyle=\color{red},      % Set strings to red
+  numbers=left,                 % Display line numbers on the left
+  numberstyle=\tiny\color{gray},% Set line number style
+  stepnumber=1,                 % Number every line
+  numbersep=5pt,                % Distance between line numbers and code
+  backgroundcolor=\color{white},% Set background color
+  showspaces=false,             % Don't display spaces
+  showstringspaces=false,       % Don't display string spaces
+  showtabs=false,               % Don't display tabs
+  frame=single,                 % Add a frame around the code
+  tabsize=4,                    % Set tab size
+  captionpos=b,                 % Position of the caption
+  breaklines=true,              % Break lines if they are too long
+  breakatwhitespace=true,       % Break lines at whitespace
+  escapeinside={\%*}{*)},       % Allow LaTeX commands inside code
+    commentstyle=\color{green},  % Default comment color
+  morecomment=[l][\color{red}]{\#},  % Custom comment delimiter and color
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+\allowdisplaybreaks
+
+We consider here the basic Breidenbach/Kuti-function
+%
+\begin{align}
+ F_{2} \left( \omega'[Q^{2}, W], c_{1}, c_{2}, c_{3} \right) &\equiv c_{1} \left( 1 - \frac{1}{\omega'[Q^{2}, W]} \right)^{3} + c_{2} \left( 1 - \frac{1}{\omega'[Q^{2}, W]} \right)^{4} + c_{3} \left( 1 - \frac{1}{\omega'[Q^{2}, W]} \right)^{5}   , \label{eq:BreidenbachKutiF2Par} \\
+ \text{with } \omega'[Q^{2}, W] &= 1 + \frac{W^{2}}{Q^{2}}  . \label{eq:BreidenbachKutiOmegaPrime} 
+\end{align}
+%
+We can define $\bm{r} := W^{2} / Q^{2}$ and rewrite the basis-terms of the exponentials appearing in equation~\eqref{eq:BreidenbachKutiF2Par} as:
+%
+\begin{equation}
+  1 - \frac{1}{\omega'[Q^{2}, W]} = 1 - \frac{1}{1 + \bm{r}} = \frac{1 + \bm{r}}{1 + \bm{r}} - \frac{1}{1 + \bm{r}} = \frac{\bm{r}}{1 + \bm{r}} . \label{eq:BasisTermRewritten}
+\end{equation}
+%
+Thus, our $F_{2}$-function becomes:
+%
+\begin{align}
+ F_{2} \left( \omega'[Q^{2}, W], c_{1}, c_{2}, c_{3} \right) &= c_{1} \frac{\bm{r}^{3}}{(1 + \bm{r})^{3}} + c_{2} \frac{\bm{r}^{4}}{(1 + \bm{r})^{4}} + c_{3} \frac{\bm{r}^{5}}{(1 + \bm{r})^{5}}  \nonumber \\
+ &= \frac{1}{(1 + \bm{r})^{5}} \left[ c_{3} \bm{r}^{5} + c_{2} (1 + \bm{r}) \bm{r}^{4} + c_{1} (1 + \bm{r})^{2} \bm{r}^{3}  \right] \nonumber \\
+ &=  \frac{\bm{r}^{3}}{(1 + \bm{r})^{5}} \left[ c_{3} \bm{r}^{2} + c_{2} (1 + \bm{r}) \bm{r} + c_{1} (1 + \bm{r})^{2} \right]  \nonumber \\
+ &= \frac{\bm{r}^{3}}{(1 + \bm{r})^{5}} \left[ ( c_{1} + c_{2} + c_{3} ) \bm{r}^{2} + ( 2 c_{1} + c_{2} ) \bm{r} + c_{1}  \right]   . \label{eq:F2RationalFunctDerivation}
+\end{align}
+%
+We have
+%
+\begin{equation}
+  \lim_{Q^{2} \to \infty} \bm{r} = 0 \text{, }  \lim_{Q^{2} \to \infty} \frac{1}{(1 + \bm{r})^{5}} = 1  ,  \label{eq:LimitRationalFact}
+\end{equation}
+%
+and therefore, in the limit of very large $Q^{2} \gg W^{2}$:
+%
+\begin{equation}
+ F_{2} \left( \omega'[Q^{2}, W], c_{1}, c_{2}, c_{3} \right) \simeq \frac{\underbrace{\bm{r}^{3}}_{= \Ocal \left( \frac{1}{[Q^{2}]^{3}} \right)}}{\underbrace{(1 + \bm{r})^{5}}_{\simeq 1}} \underbrace{\left[ ( c_{1} + c_{2} + c_{3} ) \bm{r}^{2} + ( 2 c_{1} + c_{2} ) \bm{r} + c_{1}  \right]}_{\simeq c_{1}} \simeq c_{1} \Ocal \left( \frac{1}{[Q^{2}]^{3}} \right)  , \label{eq:F2AsymptoticApprox}
+\end{equation}
+%
+i.e. the basic $F_{2}$-function tends to zero as $\Ocal ([Q^{2}]^{-3}) \equiv \Ocal (Q^{-6})$. We now consider our 'normalized' $F_{2}$-form
+%
+\begin{equation}
+ \frac{F_{2} \left( \omega'[Q^{2}, W], c_{1}, c_{2}, c_{3} \right)}{F_{2} \left( \omega'[Q_{0}^{2}, W], c_{1}, c_{2}, c_{3} \right)}  , \label{eq:BreidenbachKutiF2ParNormalized}
+\end{equation}
+%
+then defining $\bm{r}_{0} := W^{2} / Q_{0}^{2}$ and following a similar derivation as before, leads to the following form for the ratio:
+%
+\begin{align}
+ \frac{F_{2} \left( \omega'[Q^{2}, W], c_{1}, c_{2}, c_{3} \right)}{F_{2} \left( \omega'[Q_{0}^{2}, W], c_{1}, c_{2}, c_{3} \right)} &= \frac{\frac{\bm{r}^{3}}{(1 + \bm{r})^{5}} \left[ ( c_{1} + c_{2} + c_{3} ) \bm{r}^{2} + ( 2 c_{1} + c_{2} ) \bm{r} + c_{1}  \right] }{\frac{\bm{r}_{0}^{3}}{(1 + \bm{r}_{0})^{5}} \left[ ( c_{1} + c_{2} + c_{3} ) \bm{r}_{0}^{2} + ( 2 c_{1} + c_{2} ) \bm{r}_{0} + c_{1}  \right]} , \nonumber \\
+ &=  \frac{1}{(1 + \bm{r})^{5}} \left( \frac{\bm{r}}{\bm{r}_{0}} \right)^{3} \times \underbrace{\frac{c_{1} (1 + \bm{r}_{0})^{5}}{\left[ ( c_{1} + c_{2} + c_{3} ) \bm{r}_{0}^{2} + ( 2 c_{1} + c_{2} ) \bm{r}_{0} + c_{1}  \right]}}_{=: \xi(\bm{r}_{0})} \times \left[ 1 + \Ocal(\bm{r}) \right] , \label{eq:BreidenbachKutiF2ParNormalizedLimitI}
+\end{align}
+%
+and using the fact that
+%
+\begin{equation}
+ \frac{\bm{r}}{\bm{r}_{0}} = \frac{W^{2}/Q^{2}}{W^{2}/Q_{0}^{2}} = \frac{Q_{0}^{2}}{Q^{2}} , \label{eq:RR0RatioFact}
+\end{equation}
+%
+we get the following limit for $Q^{2} \gg W^{2}$ and $Q^{2} \gg Q_{0}^{2}$:
+%
+\begin{equation}
+  \frac{F_{2} \left( \omega'[Q^{2}, W], c_{1}, c_{2}, c_{3} \right)}{F_{2} \left( \omega'[Q_{0}^{2}, W], c_{1}, c_{2}, c_{3} \right)} \simeq  \underbrace{\frac{1}{(1 + \bm{r})^{5}}}_{\simeq 1} \left( \frac{Q_{0}}{Q} \right)^{6}  \xi(\bm{r}_{0}) \underbrace{\left[ 1 + \Ocal(\bm{r}) \right]}_{\simeq 1} \simeq \Ocal \left[ \left( \frac{Q_{0}}{Q} \right)^{6} \right] . \label{eq:BreidenbachKutiF2ParNormalizedLimitII}
+\end{equation}
+%
+
+\end{document}

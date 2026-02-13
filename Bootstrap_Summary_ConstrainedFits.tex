@@ -1,0 +1,368 @@
+\documentclass[xcolor=dvipsnames]{beamer}
+
+\usepackage[english]{babel}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{amssymb}
+%Fr den Header notwendig!
+\usepackage[percent]{overpic}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{wasysym}
+\usepackage{mathtools}
+\usepackage{stackrel}
+\usepackage{pifont}
+%\usepackage{mathfonts}
+
+\usepackage{booktabs}  % Nice tables
+\usepackage{multirow}  % Tables
+
+\usepackage{tabularx}
+\usepackage[11pt]{moresize}
+
+\usepackage{upgreek}
+\usepackage{bm}
+\usepackage{bbold}
+\usepackage{arydshln}
+
+\usepackage{units}
+\usepackage[makeroom]{cancel}
+\usepackage{pdfpages}
+\usepackage{xcolor,colortbl}
+
+\setbeamertemplate{enumerate item}[default]
+\setbeamertemplate{itemize item}[circle]
+
+\setbeamersize{text margin left=10pt}
+\setbeamersize{text margin right=10pt}
+\setbeamertemplate{navigation symbols}{}
+
+% \newcommand<>{\hover}[1]{\uncover#2{%
+% 	\begin{tikzpicture}[remember picture,overlay]%
+% 	\draw[fill,opacity=0.4] (current page.south west)
+% 	rectangle (current page.north east);
+% 	\node at (current page.center) {#1};
+% 	\end{tikzpicture}}
+% 	}
+
+\setbeamertemplate{frametitle}{ \centering{\insertframetitle} \\% \vspace*{-18pt}
+%\hfill\rule{0.95\paperwidth}{2pt}\hfill
+\hspace*{-10pt}\rule{\paperwidth}{2pt}
+%  \vspace*{-10pt}  \hspace*{-10pt}\rule[10pt]{\paperwidth}{1pt}
+   }
+
+% \setbeamertemplate{footline}{\color{Blue}
+% \rule[1pt]{\paperwidth}{1pt}
+% % \hfill\rule{0.95\paperwidth}{1pt}\hfill
+% \hspace*{10pt} \insertshortauthor \hfill \insertshorttitle \hfill \insertframenumber /\inserttotalframenumber \hspace*{10pt}
+% \vspace*{1pt}
+%    }
+
+%\setbeamertemplate{footline}{\color{Blue}
+%\rule[1pt]{\paperwidth}{1pt}
+% \hfill\rule{0.95\paperwidth}{1pt}\hfill
+%\hspace*{10pt} \insertshortauthor \hfill %\insertshorttitle \hfill \insertframenumber /17 \hspace*{10pt}
+%\vspace*{1pt}}
+
+\xdefinecolor{verylightgray}{rgb}{0.9,0.9,0.9}
+\definecolor{beamerblue}{RGB}{51,51,178}
+\setbeamercolor*{box1}{fg=black,bg=beamerblue}
+	      
+\definecolor{Blue}{RGB}{51,51,178}
+\definecolor{Red}{rgb}{1.0,0.0,0.0}
+\definecolor{ForestGreen}{rgb}{0.13, 0.55, 0.13}
+\definecolor{Gray}{rgb}{0.5, 0.5, 0.5}
+\definecolor{Cyan}{rgb}{0.0, 0.72, 0.99}
+
+\usecolortheme{rose}
+% \usecolortheme{dolphin}
+\usenavigationsymbolstemplate{}
+% \useinnertheme[outline]{chamfered}
+\useinnertheme{rounded}
+
+\title[Electroproduction project - prefactors and conventions]{}
+
+\author[Y. Wunderlich]{Yannick Wunderlich}
+\institute[Uni Bonn]{HISKP, University of Bonn}
+\date{March 23, 2023}
+\titlegraphic{\includegraphics[width=0.2\textwidth]{images/hiskp.pdf}
+	      \hspace{50pt}
+	      \includegraphics[width=0.35\textwidth]{images/UniversitaetBonn_1pi2pi.png}
+	      }
+
+
+\begin{document}
+
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Pcal}{\mathcal{P}}
+
+%\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\OcalTilde}{\tilde{\mathcal{O}}}
+\newcommand{\Ccal}{\mathcal{C}}
+
+\newcommand{\xmark}{\ding{55}}
+
+
+
+\begin{frame}[t]
+\frametitle{Bootstrap-histograms for AO-constrained fit}
+\begin{small}
+\begin{center}
+%\textcolor{blue}{\underline{Reaction $\gamma^{\ast} p \longrightarrow p \pi^{0}$, $W = 1.23 \text{ GeV}$}} \\ 
+\vspace*{-12.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_HighW/bootstrap_gauss_rfit_SOFTBOX_rp/param_hists/hist_alpha.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_HighW/bootstrap_gauss_rfit_SOFTBOX_rp/param_hists/hist_beta.png}
+  \end{overpic}   \\ \vspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_HighW/bootstrap_gauss_rfit_SOFTBOX_rp/param_hists/hist_r1.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_HighW/bootstrap_gauss_rfit_SOFTBOX_rp/param_hists/hist_r2.png}
+  \end{overpic}   \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_HighW/bootstrap_gauss_rfit_SOFTBOX_rp/param_hists/hist_r3.png}
+  \end{overpic} \hspace*{2pt}  \\ \vspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_HighW/bootstrap_gauss_rfit_SOFTBOX_rp/param_hists/hist_rp1.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_HighW/bootstrap_gauss_rfit_SOFTBOX_rp/param_hists/hist_rp2.png}
+  \end{overpic}   \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_HighW/bootstrap_gauss_rfit_SOFTBOX_rp/param_hists/hist_rp3.png}
+  \end{overpic} \hspace*{2pt}  
+\end{center}
+\end{small}
+\end{frame}
+
+
+\begin{frame}[t]
+\frametitle{Error-band-plots for AO-constrained fit}
+\begin{small}
+\begin{center}
+%\textcolor{blue}{\underline{Reaction $\gamma^{\ast} p \longrightarrow p \pi^{0}$, $W = 1.23 \text{ GeV}$}} \\ 
+\vspace*{-12.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_HighW/bootstrap_gauss_rfit_SOFTBOX_rp/Wslices_bands/Wband_Q2_2.774.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_HighW/bootstrap_gauss_rfit_SOFTBOX_rp/Wslices_bands/Wband_Q2_3.244.png}
+  \end{overpic}  \hspace*{-2.5pt}  
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_HighW/bootstrap_gauss_rfit_SOFTBOX_rp/Wslices_bands/Wband_Q2_3.793.png}
+  \end{overpic}  \\ \vspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_HighW/bootstrap_gauss_rfit_SOFTBOX_rp/Wslices_bands/Wband_Q2_4.435.png}
+  \end{overpic}   \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_HighW/bootstrap_gauss_rfit_SOFTBOX_rp/Wslices_bands/Wband_Q2_5.187.png}
+  \end{overpic} \hspace*{2pt}  
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_HighW/bootstrap_gauss_rfit_SOFTBOX_rp/Wslices_bands/Wband_Q2_6.065.png}
+  \end{overpic}  \\ \vspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_HighW/bootstrap_gauss_rfit_SOFTBOX_rp/Wslices_bands/Wband_Q2_7.093.png}
+  \end{overpic}   \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_HighW/bootstrap_gauss_rfit_SOFTBOX_rp/Wslices_bands/Wband_Q2_8.294.png}
+  \end{overpic} \hspace*{2pt}  
+  \begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_HighW/bootstrap_gauss_rfit_SOFTBOX_rp/Wslices_bands/Wband_Q2_9.699.png}
+  \end{overpic}
+\end{center}
+\end{small}
+\end{frame}
+
+
+\begin{frame}[t]
+\frametitle{Bootstrap-histograms for Astrid-constrained fit}
+\begin{small}
+\begin{center}
+%\textcolor{blue}{\underline{Reaction $\gamma^{\ast} p \longrightarrow p \pi^{0}$, $W = 1.23 \text{ GeV}$}} \\ 
+\vspace*{-12.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_Astrid_HighW/bootstrap_gauss_rfit_FIXED_terms/param_hists/hist_alpha.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_Astrid_HighW/bootstrap_gauss_rfit_FIXED_terms/param_hists/hist_beta.png}
+  \end{overpic}   \\ \vspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_Astrid_HighW/bootstrap_gauss_rfit_FIXED_terms/param_hists/hist_r1.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_Astrid_HighW/bootstrap_gauss_rfit_FIXED_terms/param_hists/hist_r2.png}
+  \end{overpic}   \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_Astrid_HighW/bootstrap_gauss_rfit_FIXED_terms/param_hists/hist_r3.png}
+  \end{overpic} \hspace*{2pt}  \\ \vspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_Astrid_HighW/bootstrap_gauss_rfit_FIXED_terms/param_hists/hist_rp1.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_Astrid_HighW/bootstrap_gauss_rfit_FIXED_terms/param_hists/hist_rp2.png}
+  \end{overpic}   \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_Astrid_HighW/bootstrap_gauss_rfit_FIXED_terms/param_hists/hist_rp3.png}
+  \end{overpic} \hspace*{2pt}  
+\end{center}
+\end{small}
+\end{frame}
+
+
+\begin{frame}[t]
+\frametitle{Error-band-plots for Astrid-constrained fit}
+\begin{small}
+\begin{center}
+%\textcolor{blue}{\underline{Reaction $\gamma^{\ast} p \longrightarrow p \pi^{0}$, $W = 1.23 \text{ GeV}$}} \\ 
+\vspace*{-12.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_Astrid_HighW/bootstrap_gauss_rfit_FIXED_terms/Wslices_bands/Wband_Q2_2.774.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_Astrid_HighW/bootstrap_gauss_rfit_FIXED_terms/Wslices_bands/Wband_Q2_3.244.png}
+  \end{overpic}  \hspace*{-2.5pt}  
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_Astrid_HighW/bootstrap_gauss_rfit_FIXED_terms/Wslices_bands/Wband_Q2_3.793.png}
+  \end{overpic}  \\ \vspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_Astrid_HighW/bootstrap_gauss_rfit_FIXED_terms/Wslices_bands/Wband_Q2_4.435.png}
+  \end{overpic}   \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_Astrid_HighW/bootstrap_gauss_rfit_FIXED_terms/Wslices_bands/Wband_Q2_5.187.png}
+  \end{overpic} \hspace*{2pt}  
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_Astrid_HighW/bootstrap_gauss_rfit_FIXED_terms/Wslices_bands/Wband_Q2_6.065.png}
+  \end{overpic}  \\ \vspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_Astrid_HighW/bootstrap_gauss_rfit_FIXED_terms/Wslices_bands/Wband_Q2_7.093.png}
+  \end{overpic}   \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_Astrid_HighW/bootstrap_gauss_rfit_FIXED_terms/Wslices_bands/Wband_Q2_8.294.png}
+  \end{overpic} \hspace*{2pt}  
+  \begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_Astrid_HighW/bootstrap_gauss_rfit_FIXED_terms/Wslices_bands/Wband_Q2_9.699.png}
+  \end{overpic}
+\end{center}
+\end{small}
+\end{frame}
+
+
+
+\begin{frame}[t]
+\frametitle{Bootstrap-histograms for CJ15-constrained fit}
+\begin{small}
+\begin{center}
+%\textcolor{blue}{\underline{Reaction $\gamma^{\ast} p \longrightarrow p \pi^{0}$, $W = 1.23 \text{ GeV}$}} \\ 
+\vspace*{-12.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_CJ15_HighW/bootstrap_gauss_rfit_FIXED_terms_SOFTBOX_rp/param_hists/hist_alpha.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_CJ15_HighW/bootstrap_gauss_rfit_FIXED_terms_SOFTBOX_rp/param_hists/hist_beta.png}
+  \end{overpic}   \\ \vspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_CJ15_HighW/bootstrap_gauss_rfit_FIXED_terms_SOFTBOX_rp/param_hists/hist_r1.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_CJ15_HighW/bootstrap_gauss_rfit_FIXED_terms_SOFTBOX_rp/param_hists/hist_r2.png}
+  \end{overpic}   \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_CJ15_HighW/bootstrap_gauss_rfit_FIXED_terms_SOFTBOX_rp/param_hists/hist_r3.png}
+  \end{overpic} \hspace*{2pt}  \\ \vspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_CJ15_HighW/bootstrap_gauss_rfit_FIXED_terms_SOFTBOX_rp/param_hists/hist_rp1.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_CJ15_HighW/bootstrap_gauss_rfit_FIXED_terms_SOFTBOX_rp/param_hists/hist_rp2.png}
+  \end{overpic}   \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_CJ15_HighW/bootstrap_gauss_rfit_FIXED_terms_SOFTBOX_rp/param_hists/hist_rp3.png}
+  \end{overpic} \hspace*{2pt}  
+\end{center}
+\end{small}
+\end{frame}
+
+
+\begin{frame}[t]
+\frametitle{Error-band-plots for CJ15-constrained fit}
+\begin{small}
+\begin{center}
+%\textcolor{blue}{\underline{Reaction $\gamma^{\ast} p \longrightarrow p \pi^{0}$, $W = 1.23 \text{ GeV}$}} \\ 
+\vspace*{-12.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_CJ15_HighW/bootstrap_gauss_rfit_FIXED_terms_SOFTBOX_rp/Wslices_bands/Wband_Q2_2.774.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_CJ15_HighW/bootstrap_gauss_rfit_FIXED_terms_SOFTBOX_rp/Wslices_bands/Wband_Q2_3.244.png}
+  \end{overpic}  \hspace*{-2.5pt}  
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_CJ15_HighW/bootstrap_gauss_rfit_FIXED_terms_SOFTBOX_rp/Wslices_bands/Wband_Q2_3.793.png}
+  \end{overpic}  \\ \vspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_CJ15_HighW/bootstrap_gauss_rfit_FIXED_terms_SOFTBOX_rp/Wslices_bands/Wband_Q2_4.435.png}
+  \end{overpic}   \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_CJ15_HighW/bootstrap_gauss_rfit_FIXED_terms_SOFTBOX_rp/Wslices_bands/Wband_Q2_5.187.png}
+  \end{overpic} \hspace*{2pt}  
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_CJ15_HighW/bootstrap_gauss_rfit_FIXED_terms_SOFTBOX_rp/Wslices_bands/Wband_Q2_6.065.png}
+  \end{overpic}  \\ \vspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_CJ15_HighW/bootstrap_gauss_rfit_FIXED_terms_SOFTBOX_rp/Wslices_bands/Wband_Q2_7.093.png}
+  \end{overpic}   \hspace*{-2.5pt}
+\begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_CJ15_HighW/bootstrap_gauss_rfit_FIXED_terms_SOFTBOX_rp/Wslices_bands/Wband_Q2_8.294.png}
+  \end{overpic} \hspace*{2pt}  
+  \begin{overpic}[width=0.315\textwidth]%
+      {results_LT_Corr_Constrained_CJ15_HighW/bootstrap_gauss_rfit_FIXED_terms_SOFTBOX_rp/Wslices_bands/Wband_Q2_9.699.png}
+  \end{overpic}
+\end{center}
+\end{small}
+\end{frame}
+
+
+\begin{frame}[t]
+\frametitle{Parameter summary-Table}
+\begin{footnotesize}
+\begin{center}
+\vspace*{-6.5pt}
+ \begin{table}[h]
+ \begin{tabular}{l|c|c|c}
+  \hline
+  \hline
+  Parameter:  &  AO-constrained Fit  &  Astrid-constrained Fit  &  CJ15-constrained Fit  \\
+  \hline
+  $\alpha$  &  $ -0.069 \pm 0.011$  & $ -0.074 \pm 0.011 $  & $ -0.119 \pm 0.009 $ \\
+  $\beta$  &  $ -0.063 \pm 0.011$  &  $ -0.166 \pm 0.034 $  &  $ -0.379 \pm 0.030 $  \\
+  $r_{1}$  &  $ -1.758 \pm 0.499$  &  $ -2.576 \pm 0.317 $  &  $  -2.508 \pm 0.252 $  \\
+  $r_{2}$  &  $ 4.495 \pm 0.852$  &  $ 5.907 \pm 0.587 $  &  $ 3.858 \pm 0.537 $  \\
+  $r_{3}$  &  $ -3.207 \pm 0.650$  &  $ -4.256 \pm 0.453 $  &  $ -2.347 \pm 0.380 $  \\
+  $r'_{1}$  &  $ 4.861 \pm 0.600$  &  $ -12.549 \pm 0.102 $  &   $ -13.726 \pm 0.127 $  \\
+  $r'_{2}$  &  $ -16.958 \pm 1.670$  &  $ 33.091 \pm 1.046 $  &  $ 46.761 \pm 1.150 $  \\
+  $r'_{3}$  &  $ 18.998 \pm 1.800$  &  $ -27.695 \pm 0.946 $  &  $ -52.834 \pm 2.480 $  \\
+  \hline
+  $\chi^{2}_{\text{total}}/\text{ndf}$  & $2.02$  &  $2.41$  & $2.58$ \\
+  $\chi^{2}_{\text{data}}/\text{ndf}$  &  $2.00$  & $2.01$  & $1.95$ \\
+  $\Phi_{\text{penalty}}/\text{ndf}$  &  $0.02$  &  $0.40$  & $0.63$ \\
+  \hline
+  \hline
+ \end{tabular}
+ \caption{We display values for model-parameters for $3$ different possible $R_{LT}$-constraints (statistical uncertainties stem from dedicated bootstrap-analysis; they are the standard-deviations evaluated from the boostrap-distributions of respective fit-parameters). Furthermore, the $\chi^{2}_{\text{total}}$, $\chi^{2}_{\text{data}}$ and $\Phi_{\text{penalty}}$ is quoted for every fit, normalized to the number of degrees of freedom, which is just estimated as~$\text{ndf} = N_{\text{data}} - N_{\text{parameters}}$.}
+ \label{tab:FitResults3Constraints}
+\end{table}
+\end{center}
+\end{footnotesize}
+\end{frame}
+
+
+
+
+\end{document}

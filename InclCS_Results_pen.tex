@@ -1,0 +1,181 @@
+\documentclass[xcolor=dvipsnames]{beamer}
+
+\usepackage[english,ngerman]{babel}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{amssymb}
+%Fr den Header notwendig!
+\usepackage[percent]{overpic}
+\usepackage{tikz}
+\usepackage{amsmath}
+\usepackage{wasysym}
+\usepackage{mathtools}
+\usepackage{stackrel}
+\usepackage{pifont}
+%\usepackage{mathfonts}
+
+\usepackage{booktabs}  % Nice tables
+\usepackage{multirow}  % Tables
+
+\usepackage{tabularx}
+\usepackage[11pt]{moresize}
+
+\usepackage{upgreek}
+\usepackage{bm}
+\usepackage{bbold}
+\usepackage{arydshln}
+
+\usepackage{units}
+\usepackage[makeroom]{cancel}
+\usepackage{pdfpages}
+\usepackage{xcolor,colortbl}
+
+\setbeamertemplate{enumerate item}[default]
+\setbeamertemplate{itemize item}[circle]
+
+\setbeamersize{text margin left=10pt}
+\setbeamersize{text margin right=10pt}
+\setbeamertemplate{navigation symbols}{}
+
+% \newcommand<>{\hover}[1]{\uncover#2{%
+% 	\begin{tikzpicture}[remember picture,overlay]%
+% 	\draw[fill,opacity=0.4] (current page.south west)
+% 	rectangle (current page.north east);
+% 	\node at (current page.center) {#1};
+% 	\end{tikzpicture}}
+% 	}
+
+\setbeamertemplate{frametitle}{ \centering{\insertframetitle} \\% \vspace*{-18pt}
+%\hfill\rule{0.95\paperwidth}{2pt}\hfill
+\hspace*{-10pt}\rule{\paperwidth}{2pt}
+%  \vspace*{-10pt}  \hspace*{-10pt}\rule[10pt]{\paperwidth}{1pt}
+   }
+
+% \setbeamertemplate{footline}{\color{Blue}
+% \rule[1pt]{\paperwidth}{1pt}
+% % \hfill\rule{0.95\paperwidth}{1pt}\hfill
+% \hspace*{10pt} \insertshortauthor \hfill \insertshorttitle \hfill \insertframenumber /\inserttotalframenumber \hspace*{10pt}
+% \vspace*{1pt}
+%    }
+
+%\setbeamertemplate{footline}{\color{Blue}
+%\rule[1pt]{\paperwidth}{1pt}
+% \hfill\rule{0.95\paperwidth}{1pt}\hfill
+%\hspace*{10pt} \insertshortauthor \hfill %\insertshorttitle \hfill \insertframenumber /17 \hspace*{10pt}
+%\vspace*{1pt}}
+
+\xdefinecolor{verylightgray}{rgb}{0.9,0.9,0.9}
+\definecolor{beamerblue}{RGB}{51,51,178}
+\setbeamercolor*{box1}{fg=black,bg=beamerblue}
+	      
+\definecolor{Blue}{RGB}{51,51,178}
+\definecolor{Red}{rgb}{1.0,0.0,0.0}
+\definecolor{ForestGreen}{rgb}{0.13, 0.55, 0.13}
+\definecolor{Gray}{rgb}{0.5, 0.5, 0.5}
+\definecolor{Cyan}{rgb}{0.0, 0.72, 0.99}
+
+\usecolortheme{rose}
+% \usecolortheme{dolphin}
+\usenavigationsymbolstemplate{}
+% \useinnertheme[outline]{chamfered}
+\useinnertheme{rounded}
+
+\title[Electroproduction project - prefactors and conventions]{}
+
+\author[Y. Wunderlich]{Yannick Wunderlich}
+\institute[Uni Bonn]{HISKP, University of Bonn}
+\date{March 23, 2023}
+\titlegraphic{\includegraphics[width=0.2\textwidth]{images/hiskp.pdf}
+	      \hspace{50pt}
+	      \includegraphics[width=0.35\textwidth]{images/UniversitaetBonn.png}
+	      }
+
+
+\begin{document}
+
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Tcal}{\mathcal{T}}
+\newcommand{\Mcal}{\mathcal{M}}
+\newcommand{\Dcal}{\mathcal{D}}
+\newcommand{\Scal}{\mathcal{S}}
+\newcommand{\Pcal}{\mathcal{P}}
+
+%\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\OcalTilde}{\tilde{\mathcal{O}}}
+\newcommand{\Ccal}{\mathcal{C}}
+
+\newcommand{\xmark}{\ding{55}}
+
+
+\begin{frame}[t]
+\frametitle{Results with penalty-term constraint to the anchor $Q^{2}_{0}$  - I}
+\vspace*{-7.5pt}
+\begin{small}
+\begin{center}
+% \textcolor{blue}{\underline{Reaction $\gamma^{\ast} p \longrightarrow p \pi^{0}$, $W = 1.23 \text{ GeV}$}} \\ %\vspace*{-15pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_pen/q2_slices/Wdist_Q2_2.774.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_pen/q2_slices/Wdist_Q2_3.244.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_pen/q2_slices/Wdist_Q2_3.793.png}
+  \end{overpic} \hspace*{2pt}  \\ \vspace*{-11.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_pen/q2_slices/Wdist_Q2_4.435.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_pen/q2_slices/Wdist_Q2_5.187.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_pen/q2_slices/Wdist_Q2_6.065.png}
+  \end{overpic} \hspace*{2pt}  \\ \vspace*{-11.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_pen/q2_slices/Wdist_Q2_7.093.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_pen/q2_slices/Wdist_Q2_8.294.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.325\textwidth]%
+      {results_pen/q2_slices/Wdist_Q2_9.699.png}
+  \end{overpic} \hspace*{2pt}  
+\end{center}
+\end{small}
+\end{frame}
+
+
+\begin{frame}[t]
+\frametitle{Results with penalty-term constraint to the anchor $Q^{2}_{0}$  - II}
+\vspace*{-7.5pt}
+\begin{small}
+ \underline{Fit-Ansatz:} minimize \\ \vspace*{-10pt} \begin{footnotesize}\begin{align} \chi^{2}_{\text{tot.}} \left(  \left\{ c_{i}, c'_{i} \right\}\right) &= \chi^{2}_{\text{data}} \left(  \left\{ c_{i}, c'_{i} \right\}\right) + \frac{\lambda_{\text{pen.}}}{N_{\text{data}}} \sum_{W_{\text{dat.}}} \Big[ \left( F_{2} \left[ \omega'(Q^{2}_{0}, W_{\text{dat.}}), \left\{ c_{i} \right\} \right] - 1 \right)^{2} \nonumber \\
+ & \hspace*{115.5pt}  + \left( F_{2} \left[ \omega'(Q^{2}_{0}, W_{\text{dat.}}), \left\{ c'_{i} \right\} \right] - 1 \right)^{2}  \Big] , \nonumber \end{align}\end{footnotesize} \\
+ where in the present example, we chose a relatively 'soft penalty' of $\lambda_{\text{pen.}} = 5.0$. \\ \vspace*{5pt}
+ \underline{Fit-parameters:} 
+\begin{center}
+\begin{overpic}[width=0.3175\textwidth]%
+      {results_pen/parameters/q2_sliced/c1_vs_Q2.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.3175\textwidth]%
+      {results_pen/parameters/q2_sliced/c2_vs_Q2.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.3175\textwidth]%
+      {results_pen/parameters/q2_sliced/c3_vs_Q2.png}
+  \end{overpic} \hspace*{2pt}  \\ \vspace*{-11.5pt}
+\begin{overpic}[width=0.3175\textwidth]%
+      {results_pen/parameters/q2_sliced/cp1_vs_Q2.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.3175\textwidth]%
+      {results_pen/parameters/q2_sliced/cp2_vs_Q2.png}
+  \end{overpic} \hspace*{-2.5pt}
+\begin{overpic}[width=0.3175\textwidth]%
+      {results_pen/parameters/q2_sliced/cp3_vs_Q2.png}
+  \end{overpic} \hspace*{2pt}
+\end{center}
+\end{small}
+\end{frame}
+
+
+\end{document}

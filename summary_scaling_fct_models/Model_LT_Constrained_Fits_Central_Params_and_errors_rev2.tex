@@ -1,0 +1,278 @@
+
+%\documentclass[aps,prc,twocolumn,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-1}
+%\documentclass[aps,prc,superscriptaddress,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-1}
+%\documentclass[aps,prc,twocolumn,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-2}
+\documentclass[aps,prc,showpacs,amssymb,amsmath,amsfonts,floatfix,nofootinbib]{revtex4-2}
+%\documentclass{article}
+%\usepackage{graphicx}% Include figure files
+%\setlength{\oddsidemargin}{-0.25in}
+%\setlength{\evensidemargin}{-0.25in}
+%\setlength{\topmargin}{0.in}
+%\setlength{\textheight}{8.7in}
+
+%Einstellungen der Seitenrnder
+\usepackage[inner=2.25cm,outer=2.25cm,top=1.0cm,bottom=2cm,includeheadfoot]{geometry}
+
+\setcounter{secnumdepth}{3}
+\setlength{\parindent}{0pt}
+
+\makeatletter
+\def\p@subsection{}
+\def\p@subsubsection{}
+\makeatother
+
+
+%\usepackage{natbib}
+%\usepackage{biblatex}
+\usepackage{amsmath}
+\usepackage[usenames]{color}
+\usepackage{epsfig}
+\usepackage{epstopdf}
+\usepackage{amssymb,amsmath}
+\usepackage{amsmath}
+\usepackage{subfig}
+\usepackage{epstopdf}
+\usepackage{sidecap}
+\usepackage{cases}
+%\usepackage{lineno,hyperref}
+\usepackage{enumitem}
+\usepackage{bm}
+\usepackage{overpic}
+\usepackage{upgreek}
+%\usepackage{floatrow}
+\usepackage{morefloats}
+\usepackage{xcolor}
+\usepackage{listings}
+
+
+\def \blue{\color{blue} }
+\def \remove{\color{Goldenrod} \tiny}
+\def \red{\color{red}}
+\def \green{\color{green} \bf}
+\definecolor{green}{rgb}{0,1.0,0}
+\definecolor{gray}{rgb}{0.4,0.4,0.4}
+\definecolor{black}{rgb}{0,0,0}
+\def \grey{\color{grey} }
+\def \black{\color{black} \bf}
+%\hypersetup{pdfpagemode=UseOC}
+
+
+
+\newcommand{\be}{\begin{eqnarray}}
+\newcommand{\ee}{\end{eqnarray}}
+\newcommand{\bc}{\begin{center}}
+\newcommand{\ec}{\end{center}}
+\newcommand{\beq}{\begin{eqnarray}}
+\newcommand{\eea}{\end{eqnarray}}
+
+\newcommand{\Ocal}{\mathcal{O}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Bcal}{\mathcal{B}}
+\newcommand{\acal}{\bm{a}}
+\newcommand{\OcalTilde}{\tilde{\mathcal{O}}}
+\newcommand{\Ccal}{\mathcal{C}}
+\newcommand{\Scal}{\mathcal{S}}
+
+\newcommand{\Real}{\text{Re}}
+\newcommand{\Imag}{\text{Im}}
+
+\newcommand{\HISKP}{Helmholtz-Institut f\"{u}r Strahlen- und Kernphysik, Universit\"{a}t Bonn, Germany}
+
+
+% \lstset{
+%   language=Fortran,
+%   basicstyle=\ttfamily\small,
+%   numbers=left,
+%   numberstyle=\tiny,
+%   frame=single,
+%   captionpos=b,
+%   breaklines=true,
+%   showstringspaces=false,
+% }
+
+
+\lstset{
+  language=Fortran,             % Set the language to Fortran
+  basicstyle=\ttfamily,         % Use a monospaced font
+  keywordstyle=\color{blue},    % Set keywords to blue
+  commentstyle=\color{green},   % Set comments to green
+  stringstyle=\color{red},      % Set strings to red
+  numbers=left,                 % Display line numbers on the left
+  numberstyle=\tiny\color{gray},% Set line number style
+  stepnumber=1,                 % Number every line
+  numbersep=5pt,                % Distance between line numbers and code
+  backgroundcolor=\color{white},% Set background color
+  showspaces=false,             % Don't display spaces
+  showstringspaces=false,       % Don't display string spaces
+  showtabs=false,               % Don't display tabs
+  frame=single,                 % Add a frame around the code
+  tabsize=4,                    % Set tab size
+  captionpos=b,                 % Position of the caption
+  breaklines=true,              % Break lines if they are too long
+  breakatwhitespace=true,       % Break lines at whitespace
+  escapeinside={\%*}{*)},       % Allow LaTeX commands inside code
+    commentstyle=\color{green},  % Default comment color
+  morecomment=[l][\color{red}]{\#},  % Custom comment delimiter and color
+}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+\allowdisplaybreaks
+
+\begin{itemize}
+ \item[$1)$] \underline{Model:} $(L,T)$-decomposition with 'exp\_scaling' \\
+ 
+ \underline{Definition:} $\sigma^{\text{tot.}}_{\text{AO}} (Q^{2}, W, E_{e}) := \bm{c}_{\text{units}} \left[ \tilde{\sigma}^{\text{AO}}_{T} (Q^{2}, W) + \epsilon (Q^{2}, W, E_{e}) \ast \tilde{\sigma}^{\text{AO}}_{L} (Q^{2}, W) \right] $ \\ \hspace*{131pt} $\ast \hspace*{1pt} \Gamma_{\text{Hand}} (Q^{2}, W, E_{e}) \hspace*{1pt} \mathcal{J} (Q^{2}, W, E_{e})$;  
+ \begin{align}
+ \text{with:} \hspace*{8pt} \tilde{\sigma}^{\text{AO}}_{T} (Q^{2}, W) &:= f(Q^{2}; \alpha) \frac{F_{2} (\omega' [Q^{2}, W], c_{1}, c_{2}, c_{3}, c_{4})}{F_{2} (\omega' [Q_{0}^{2}, W], c_{1}, c_{2}, c_{3}, c_{4})} \hspace*{1pt} \sigma^{\text{AO}}_{T,\text{input}} (Q_{0}^{2}, W) , \label{eq:SigmaTModelPar} \\
+ \tilde{\sigma}^{\text{AO}}_{L} (Q^{2}, W) &:=   f(Q^{2}; \beta) \frac{F_{2} (\omega' [Q^{2}, W], c'_{1}, c'_{2}, c'_{3}, c'_{4})}{F_{2} (\omega' [Q_{0}^{2}, W], c'_{1}, c'_{2}, c'_{3}, c'_{4})} \hspace*{1pt} \sigma^{\text{AO}}_{L,\text{input}} (Q_{0}^{2}, W) , \label{eq:SigmaLModelPar} \\
+ \epsilon (Q^{2}, W, E_{e}) &= \left[ 1 + 2 \left( 1 + \frac{\nu (Q^{2}, W)^{2}}{Q^{2}}  \right) \tan^{2} \frac{\theta_{e} (Q^{2}, W, E_{e})}{2} \right]^{-1} . \label{eq:EpsilonModelPar}  
+ \end{align}
+ \\ \vspace*{1.5pt}
+ \underline{Kinematical functions and conversion-factors:} we have $\bm{c}_{\text{units}} = 389.379 $ and
+ \begin{align}
+  f(Q^{2}; \alpha) &:= \exp[\alpha (Q^{2} - Q_{0}^{2})]  \text{, } f(Q^{2}; \beta) := \exp[\beta (Q^{2} - Q_{0}^{2})] \nonumber \\
+  \Gamma_{\text{Hand}} (Q^{2}, W, E_{e}) &=  \frac{\alpha}{2 \pi^{2}} \frac{E_{e} - \nu (Q^{2}, W)}{E_{e}} \frac{K (W)}{Q^{2} \left[1 - \epsilon (Q^{2}, W, E_{e}) \right]}  , \nonumber \\
+  K(W) &= \frac{W^{2} - m_{N}^{2}}{2 m_{N}} \text{, } \nu (Q^{2}, W) = \frac{W^{2} + Q^{2} - m_{N}^{2}}{2 m_{N}} , \nonumber \\
+  \mathcal{J} (Q^{2}, W, E_{e}) &= \frac{\pi W}{m_{N} E_{e} \left[ E_{e} - \nu (Q^{2}, W) \right]} , \nonumber \\
+  \theta_{e} (Q^{2}, W, E_{e}) &= \arccos \left[ 1 - \frac{Q^{2}}{2 E_{e} \left( E_{e} - \nu (Q^{2}, W) \right)}  \right]  . \nonumber 
+ \end{align}
+
+ with~$\omega'[Q^{2},W] := 1 + W^{2}/Q^{2}$,~$Q_{0}^{2} = 2.774 \text{ GeV}^{2}$. \\ We should furthermore mention that we use here \textit{modified Breidenbach-Kuti functions}, i.e. with one \textit{additional term} of the order $\left( 1 - \frac{1}{\omega'} \right)^{6}$, in order to correctly capture the change in 'curvature' (or second derivative) which happens in the high-$W$ region of data as $Q^{2}$ increases:
+ %
+ \begin{align}
+  F_{2} (\omega' [Q^{2}, W], c_{1}, c_{2}, c_{3}, c_{4}) &=  c_{1} \left( 1 - \frac{1}{\omega' [Q^{2}, W]} \right)^{3} + c_{2} \left( 1 - \frac{1}{\omega' [Q^{2}, W]} \right)^{4} +  c_{3} \left( 1 - \frac{1}{\omega' [Q^{2}, W]} \right)^{5} \nonumber \\
+  & \hspace*{11.5pt} + c_{4} \left( 1 - \frac{1}{\omega' [Q^{2}, W]} \right)^{6} , \label{eq:ModBKFunctionI}  \\
+  F_{2} (\omega' [Q^{2}, W], c'_{1}, c'_{2}, c'_{3}, c'_{4}) &=  c'_{1} \left( 1 - \frac{1}{\omega' [Q^{2}, W]} \right)^{3} + c'_{2} \left( 1 - \frac{1}{\omega' [Q^{2}, W]} \right)^{4} +  c'_{3} \left( 1 - \frac{1}{\omega' [Q^{2}, W]} \right)^{5} \nonumber \\
+  & \hspace*{11.5pt} + c'_{4} \left( 1 - \frac{1}{\omega' [Q^{2}, W]} \right)^{6} . \label{eq:ModBKFunctionII} 
+ \end{align}
+ %
+ 
+ \textcolor{blue}{$\ast)$} \underline{Fitting-procedure with penalty to model-$R_{LT}$'s:}
+ 
+ In our numerical global-minimum searches\footnote{Using, among other things, a Monte Carlo sampling of possible initial-conditions, followed by many many fits, then sorting-out the global minimum after all fits have converged.}, we minimize the following total chisquare-function:
+ %
+ \begin{equation}
+ \chi^{2}_{\text{total}} \left( \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) := \chi^{2}_{\text{data}} \left( \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) + \Phi_{\text{penalty}} \left( \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) , \label{eq:Chi2TotalDef}
+\end{equation}
+ %
+ where the chisquare for data-only is defined as follows
+ %
+ \begin{equation}
+  \chi^{2}_{\text{data}} \left( \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) = \sum_{\left\{Q^{2}_{i}, W_{j}\right\}}  \frac{\left[ \sigma^{\text{tot.}}_{\text{data}} (Q_{i}^{2}, W_{j}, E^{\text{meas.}}_{e} ) - \sigma^{\text{tot.}}_{\text{AO}} (Q_{i}^{2}, W_{j}, E^{\text{meas.}}_{e}; \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\})  \right]^{2}}{\Delta \sigma^{\text{tot.}}_{\text{data}} (Q_{i}^{2}, W_{j}, E^{\text{meas.}}_{e} ) ^{2}}  , \label{eq:Chi2DataDef} 
+ \end{equation}
+ %
+ and furthermore we add a \textit{penalty-term} $\Phi_{\text{penalty}}$, which puts us into the position to implement \textit{constraints to $R_{LT}$-values coming from models}, via the following definition:
+ %
+ \begin{align}
+  &\Phi_{\text{penalty}} \left( \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) \nonumber \\
+  &:= \sum_{\left\{Q^{2}_{\text{model}, i}, W^{\text{model}}_{j}\right\}} \frac{\left[ R_{LT}^{\text{model}} \left( Q^{2}_{\text{model}, i}, W^{\text{model}}_{j} \right) - R_{LT}^{\text{AO,par.}} \left( Q^{2}_{\text{model}, i}, W^{\text{model}}_{j} ; \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\}\right)  \right]^{2}}{\left[ 0.3 \ast R_{LT}^{\text{model}} \left( Q^{2}_{\text{model}, i}, W^{\text{model}}_{j} \right)  \right]^{2}} . \label{eq:PenaltyTermDef}
+ \end{align}
+ %
+ In these definitions, the value-set~$\left\{Q^{2}_{i}, W_{j}\right\}$ denotes the set of data-points where measured data are given, whereas the value-set~$\left\{Q^{2}_{\text{model}, i}, W^{\text{model}}_{j}\right\}$ where the model-values for $R_{LT}$ are defined can be and generally is different from the data-binning. 
+ 
+ Furthermore, the 'model-$R_{LT}$'s' occurring in the penalty-function~\eqref{eq:PenaltyTermDef} can come either from the AO-model, Astrid's model, or from CJ15 (cf. Table~\ref{tab:FitResults3Constraints} further below). And finally, the $R_{LT}^{\text{AO,par.}}$ occurring in the definition~\eqref{eq:PenaltyTermDef} is defined as follows (cf. equations~\eqref{eq:SigmaTModelPar} and~\eqref{eq:SigmaLModelPar}):
+ %
+ \begin{equation}
+  R_{LT}^{\text{AO,par.}} \left( Q^{2}, W; \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\}\right) :=  \frac{\tilde{\sigma}^{\text{AO}}_{L} \left (Q^{2}, W ; \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) }{\tilde{\sigma}^{\text{AO}}_{T} \left (Q^{2}, W ; \alpha, \beta, \left\{ c_{i} \right\}, \left\{ c'_{i} \right\} \right) }  . \label{eq:RLTParDef}
+ \end{equation}
+ %
+ 
+ \textcolor{blue}{$\ast)$} \underline{Reduction of parameter-space due to trivial symmetry:}
+ 
+ It is quickly seen, that due to the linearity of the Breidenbach-Kuti functions in their fit-parameters (see equations~\eqref{eq:ModBKFunctionI} and~\eqref{eq:ModBKFunctionII}), the following relations hold:
+ %
+ \begin{align}
+  F_{2} (\omega' [Q^{2}, W], c_{1}, c_{2}, c_{3}, c_{4}) &= c_{1} \hspace*{1pt} F_{2} \left( \omega' [Q^{2}, W], 1.0, \frac{c_{2}}{c_{1}}, \frac{c_{3}}{c_{1}}, \frac{c_{4}}{c_{1}} \right) , \label{eq:BKReductionFormulaI} \\
+  F_{2} (\omega' [Q^{2}, W], c'_{1}, c'_{2}, c'_{3}, c'_{4}) &= c'_{1} \hspace*{1pt} F_{2} \left( \omega' [Q^{2}, W], 1.0, \frac{c'_{2}}{c'_{1}}, \frac{c'_{3}}{c'_{1}}, \frac{c'_{4}}{c'_{1}} \right) . \label{eq:BKReductionFormulaII}
+ \end{align}
+ %
+ It is now crucial to see, that due to the fact that the $F_{2}$-functions only appear in normalization-fractions in our model-definitions~\eqref{eq:SigmaTModelPar} and~\eqref{eq:SigmaLModelPar}, we can encapsulate our final solution in terms of the following set of irreducible parameters:
+ %
+ \begin{equation}
+   \left\{ \alpha, \beta, r_{1} := \frac{c_{2}}{c_{1}} , r_{2} := \frac{c_{3}}{c_{1}} , r_{3} := \frac{c_{4}}{c_{1}} , r'_{1} := \frac{c'_{2}}{c'_{1}} , r'_{2} := \frac{c'_{3}}{c'_{1}} , r'_{3} := \frac{c'_{4}}{c'_{1}} \right\}  . \label{eq:IrredSetOfParams}
+ \end{equation}
+ %
+ In our current fitting-procedure, we however first run a global minimum-search in terms of the $c_{i}$ and $c'_{j}$, and then transform to the $r_{i}$ and $r'_{j}$ parameters after the fact\footnote{This procedure is rooted in rather fully numerical stability-issues, as for some mysterious reasons, Monte-Carlo-fits with the $c$'s turn out to be better behaved than with the $r$'s.}.
+ 
+ \textcolor{blue}{$\Rightarrow$} Satisfactory fits in data-region: \textcolor{green}{yes $\checkmark$}; Consistent behavior in extrapolation-region: \textcolor{green}{yes $\checkmark$}, for all (!) constraints. 
+ 
+ \clearpage
+ 
+ \textcolor{blue}{$\ast)$} \underline{Parameter-results, rounded to 3 significant digits:}
+ 
+
+\begin{table}[h]
+ \begin{tabular}{l|c|c|c}
+  \hline
+  \hline
+  Parameter:  &  AO-constrained Fit  &  Astrid-constrained Fit  &  CJ15-constrained Fit  \\
+  \hline
+  $\alpha$  &  $ -0.069 \pm 0.011$  & $ -0.074 \pm 0.011 $  & $ -0.119 \pm 0.009 $ \\
+  $\beta$  &  $ -0.063 \pm 0.011$  &  $ -0.166 \pm 0.034 $  &  $ -0.379 \pm 0.030 $  \\
+  $r_{1}$  &  $ -1.758 \pm 0.499$  &  $ -2.576 \pm 0.317 $  &  $  -2.508 \pm 0.252 $  \\
+  $r_{2}$  &  $ 4.495 \pm 0.852$  &  $ 5.907 \pm 0.587 $  &  $ 3.858 \pm 0.537 $  \\
+  $r_{3}$  &  $ -3.207 \pm 0.650$  &  $ -4.256 \pm 0.453 $  &  $ -2.347 \pm 0.380 $  \\
+  $r'_{1}$  &  $ 4.861 \pm 0.600$  &  $ -12.549 \pm 0.102 $  &   $ -13.726 \pm 0.127 $  \\
+  $r'_{2}$  &  $ -16.958 \pm 1.670$  &  $ 33.091 \pm 1.046 $  &  $ 46.761 \pm 1.150 $  \\
+  $r'_{3}$  &  $ 18.998 \pm 1.800$  &  $ -27.695 \pm 0.946 $  &  $ -52.834 \pm 2.480 $  \\
+  \hline
+  $\chi^{2}_{\text{total}}/\text{ndf}$  & $2.02$  &  $2.41$  & $2.58$ \\
+  $\chi^{2}_{\text{data}}/\text{ndf}$  &  $2.00$  & $2.01$  & $1.95$ \\
+  $\Phi_{\text{penalty}}/\text{ndf}$  &  $0.02$  &  $0.40$  & $0.63$ \\
+  \hline
+  \hline
+ \end{tabular}
+ \caption{We display values for model-parameters for $3$ different possible $R_{LT}$-constraints (statistical uncertainties stem from dedicated bootstrap-analysis; they are the standard-deviations evaluated from the boostrap-distributions of respective fit-parameters). Furthermore, the $\chi^{2}_{\text{total}}$, $\chi^{2}_{\text{data}}$ and $\Phi_{\text{penalty}}$ is quoted for every fit, normalized to the number of degrees of freedom, which is just estimated as~$\text{ndf} = N_{\text{data}} - N_{\text{parameters}}$.}
+ \label{tab:FitResults3Constraints}
+\end{table}
+
+
+% AO-constr fit:
+% alpha = -0.069090854
+% beta  = -0.062589341
+% r1    = -1.7567453
+% r2    = 4.4937279
+% r3    = -3.2057347
+% r'1   = 4.8677186
+% r'2   = -16.97686
+% r'3   = 19.016915
+% chi2_total/ndf  = 2.0238418
+% chi2_data/ndf   = 2.0024103
+% phi_penalty/ndf = 0.021431524
+
+ 
+% Astrid-constrained fit:
+% alpha = -0.074494832
+% beta  = -0.16689116
+% r1    = -2.576174
+% r2    = 5.9067011
+% r3    = -4.2558913
+% r'1   = -12.550723
+% r'2   = 33.112829
+% r'3   = -27.708498
+% chi2_total/ndf  = 2.4116528
+% chi2_data/ndf   = 2.0055868
+% phi_penalty/ndf = 0.40606596 
+ 
+
+% CJ15-constrained fit:
+% alpha = -0.11933327
+% beta  = -0.37890179
+% r1    = -2.5084266
+% r2    = 3.8578443
+% r3    = -2.3466862
+% r'1   = -13.726303
+% r'2   = 46.761146
+% r'3   = -52.834488
+% chi2_total/ndf  = 2.5830159
+% chi2_data/ndf   = 1.9519181
+% phi_penalty/ndf = 0.63109781 
+ 
+\end{itemize}
+
+
+
+\end{document}
